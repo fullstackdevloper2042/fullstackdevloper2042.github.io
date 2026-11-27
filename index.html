@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ankit Purohit Portfolio</title>
+<meta name="description" content="Ankit Purohit, Backend Software Engineer in Ahmedabad. PHP, Laravel, REST APIs, MySQL, PostgreSQL, Redis, Node.js.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a senior engineer's site shown to clients and recruiters, calm and exact
+   IDEA a control-room panel showing the request path he builds and tunes every day
+   PICTURE a live system diagram: client to Nginx to Laravel API to Redis to database, a request token travelling through
+   COLOUR steel panel, black ink, white, one alarm red for the API core and key marks; night #16191c
+   TYPE Inter Tight 700 display + Inter text
+   LAYOUT name and contacts across the top, diagram full width beneath; phone stacks name, diagram (vertical), buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--panel:light-dark(#d5dbe0,#21262a);--ink:light-dark(#0c0e10,#eef1f3);--mute:light-dark(#475057,#a1abb2);--line:light-dark(#b3bcc3,#373e44);--red:light-dark(#d81f14,#ff4a3d);--box:light-dark(#ffffff,#2a3035)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,76px);font-weight:700}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:700;margin-bottom:24px}
+h3{font-size:20px;font-weight:600}
+p{margin:0 0 12px;max-width:68ch}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.panel{background:var(--panel)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;justify-content:space-between}
+nav b{font-family:"Inter Tight",sans-serif;font-size:18px}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav .links a{text-decoration:none;color:var(--mute);font-weight:500;padding:8px 0}
+nav .links a:hover{color:var(--ink)}
+.hero{padding-bottom:0}
+.role{font-size:clamp(18px,2.2vw,24px);font-weight:500;margin:18px 0 6px;max-width:none}
+.loc{color:var(--mute);margin-bottom:24px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;border:1.5px solid var(--ink);font-weight:600;text-decoration:none;background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.toprow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.facts div{background:var(--bg);padding:14px 16px}
+.facts strong{display:block;font:700 clamp(26px,3vw,34px)/1 "Inter Tight",sans-serif}
+.facts span{color:var(--mute);font-size:14px}
+.diagram{margin-top:36px;background:var(--panel);border-top:1px solid var(--line)}
+.fig{position:relative;min-height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{color:var(--mute);font-size:14px;margin:0;padding:12px 0 18px;max-width:none}
+svg text{font-family:Inter,sans-serif}
+.about{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px}
+.learn{border:1px solid var(--line);border-radius:8px;padding:20px;align-self:start}
+.learn h3{margin-bottom:10px}
+.learn p{color:var(--mute);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.tags li{border:1px solid var(--line);background:var(--box);border-radius:4px;padding:4px 10px;font-size:14px;font-weight:500}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px}
+.skills h3{font-size:17px;margin-bottom:12px}
+.tl{position:relative;height:64px;margin:8px 0 6px;background:var(--box);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg{position:absolute;top:0;bottom:0;display:flex;align-items:center;padding:0 10px;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;border-right:2px solid var(--bg)}
+.yrs{position:relative;height:22px;color:var(--mute);font-size:13px}
+.yrs span{position:absolute;transform:translateX(-50%)}
+.jobs{margin-top:32px;display:grid;gap:0}
+.job{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:24px;padding:24px 0;border-top:1px solid var(--line)}
+.job .when{color:var(--mute);font-size:15px;white-space:nowrap}
+.job .co{font-weight:600;margin:4px 0 0}
+.job ul{margin:0;padding-left:18px}
+.job li{margin-bottom:6px}
+.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--box);border:1px solid var(--line);border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card ul{margin:0;padding-left:18px;font-size:15px}
+.card .tags{margin-top:auto;padding-left:0}
+.card li{margin-bottom:6px}
+.avail{display:flex;align-items:center;gap:10px;font-weight:600;margin-bottom:16px}
+.dot{width:10px;height:10px;border-radius:50%;background:#1aa251;box-shadow:0 0 0 4px color-mix(in srgb,#1aa251 25%,transparent);flex:none}
+.sub{color:var(--mute);margin-top:-12px;margin-bottom:24px}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.sv{border:1px solid var(--line);border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:10px;background:var(--box)}
+.sv p{margin:0;color:var(--mute)}
+.sv .tags{margin-top:auto}
+.svccta{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:24px}
+.svccta span{color:var(--mute);font-size:15px}
+@media(max-width:600px){.svc{grid-template-columns:minmax(0,1fr)}}
+a.card{text-decoration:none;color:inherit;transition:border-color .15s}
+a.card:hover{border-color:var(--red)}
+a.card:hover .more{text-decoration:underline}
+.more{font-weight:600;color:var(--red);font-size:15px}
+.back{display:inline-block;padding:10px 0;margin-bottom:16px;font-weight:600;color:var(--mute);text-decoration:none}
+.back:hover{color:var(--ink)}
+.chead{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;padding-bottom:32px;border-bottom:1px solid var(--line)}
+.chead h2{font-size:clamp(32px,4.4vw,52px);margin:10px 0 16px}
+.lead{font-size:18px}
+.cfacts{margin:0;display:grid;gap:0;border-top:2px solid var(--ink);align-self:start}
+.cfacts div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cfacts dt{color:var(--mute);font-size:14px}
+.cfacts dd{margin:0;font-weight:600}
+.cbody{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;padding:32px 0}
+.cbody h3,.glance h3{margin-bottom:14px}
+.built{margin:0;padding-left:20px}
+.built li{margin-bottom:10px}
+.mt{margin-top:28px}
+.note{color:var(--mute);font-size:14px}
+.glance{background:var(--panel);border-radius:8px;padding:24px;margin-bottom:24px}
+.gcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.gcols h4{margin:0 0 8px;font:600 17px "Inter Tight",sans-serif}
+.gcols ul{margin:0;padding-left:18px;font-size:15px}
+.pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.pn a{display:block;border:1px solid var(--line);border-radius:8px;padding:16px 18px;text-decoration:none;font-weight:600}
+.pn a:last-child{text-align:right}
+.pn a:hover{border-color:var(--red)}
+.pn span{display:block;color:var(--mute);font-size:13px;font-weight:500}
+[hidden]{display:none!important}
+@media(max-width:900px){.chead,.cbody{grid-template-columns:minmax(0,1fr);gap:24px}}
+@media(max-width:600px){.gcols,.pn{grid-template-columns:minmax(0,1fr)}.pn a:last-child{text-align:left}}
+.card.feat{grid-column:1/-1;border-color:var(--ink)}
+.card.feat h3{font-size:24px}
+.stat{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.stat strong{font:700 34px/1 "Inter Tight",sans-serif;color:var(--red);white-space:nowrap}
+.stat span{color:var(--mute);font-size:14px}
+.intro{color:var(--mute);font-size:15px;margin:0}
+.kind{font-size:13px;font-weight:600;color:var(--mute)}
+.kind.ind{color:var(--red)}
+.edu{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:baseline;border-top:1px solid var(--line);padding-top:18px}
+.contact{background:var(--ink);color:var(--bg)}
+.contact h2{color:var(--bg)}
+.contact .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:8px}
+.contact .item{border-top:1px solid color-mix(in srgb,var(--bg) 35%,transparent);padding-top:14px}
+.contact .item span{display:block;font-size:14px;opacity:.75}
+.contact .item a{font-weight:600;font-size:18px;overflow-wrap:anywhere}
+.contact .btn{border-color:var(--bg);color:var(--bg);margin-top:10px;min-height:40px}
+footer{background:var(--ink);color:var(--bg);opacity:.92;font-size:14px;padding:0 max(5vw,16px) 28px}
+@media(max-width:900px){.toprow,.about{grid-template-columns:minmax(0,1fr)}.projects,.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.fig{min-height:430px}.projects,.skills,.contact .grid{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr);gap:6px}.seg{font-size:0;padding:0}.facts strong{font-size:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <b>Ankit Purohit</b>
+    <div class="links"><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
+  </div>
+</nav>
+
+<div id="home">
+<header class="band hero">
+  <div class="wrap toprow">
+    <div>
+      <h1>Ankit Purohit</h1>
+      <p class="role">Backend Software Engineer · PHP, Laravel, REST APIs, Databases</p>
+      <p class="loc">Ahmedabad, India · open to Ahmedabad and remote roles across India</p>
+      <p class="avail"><span class="dot" aria-hidden="true"></span>Open to senior backend roles: Laravel, Node.js and AI backend</p>
+      <div class="btns">
+        <a class="btn main" href="mailto:ankit.purohit2042@gmail.com?subject=Job%20opportunity">Email me</a>
+        <a class="btn" href="https://linkedin.com/in/ankitpurohit2042" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="#experience">See my experience</a>
+      </div>
+    </div>
+    <div class="facts" aria-label="At a glance">
+      <div><strong>6+</strong><span>years in backend</span></div>
+      <div><strong>4</strong><span>roles since 2019</span></div>
+      <div><strong>30–40%</strong><span>faster APIs, after tuning*</span></div>
+    </div>
+  </div>
+  <div class="diagram" style="margin-left:calc(-1*max(5vw,16px));margin-right:calc(-1*max(5vw,16px));padding:0 max(5vw,16px)">
+    <div class="wrap">
+      <div class="fig" id="fig"><svg id="sys" role="img" aria-label="Request path: client, Nginx, Laravel or Node API, Redis cache, MySQL or PostgreSQL"></svg></div>
+      <p class="cap">The request path I design, build and tune: web server, API layer, cache and database. *Approximate improvement in response time for relevant workflows after API and query optimisation.</p>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <h2>Backend systems that stay fast and easy to maintain</h2>
+      <p>I am a Backend Software Engineer with 6+ years of experience building web applications, REST APIs, backend modules, admin systems and database-driven solutions.</p>
+      <p>My professional work is strongest in PHP and Laravel, with practical depth across MySQL, PostgreSQL, API integrations, query optimisation, authentication and authorisation, Redis caching and backend architecture.</p>
+      <p>I also have hands-on exposure to Node.js and Express.js, and I keep building projects with TypeScript and modern backend tools. I work closely with cross-functional teams, debug production issues, and deliver features that are easy to maintain.</p>
+    </div>
+    <aside class="learn">
+      <h3>Currently learning</h3>
+      <p>Self-study and project work, not yet professional experience.</p>
+      <ul class="tags"><li>Python</li><li>Generative AI</li><li>LLMs</li><li>RAG</li><li>Agentic AI</li><li>TypeScript</li></ul>
+    </aside>
+  </div>
+</section>
+
+
+
+<section class="band panel" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills" id="skillGrid"></div>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="tl" id="tl" aria-hidden="true"></div>
+    <div class="yrs" id="yrs" aria-hidden="true"></div>
+    <div class="jobs" id="jobs"></div>
+  </div>
+</section>
+
+<section class="band panel" id="projects">
+  <div class="wrap">
+    <h2>Selected projects</h2>
+    <div class="projects" id="proj"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="edu">
+      <h3>Bachelor of Engineering (BE)</h3>
+      <span>Malwa Institute of Technology, Indore · 2014 – 2018</span>
+    </div>
+  </div>
+</section>
+
+</div>
+<main id="case" class="band" hidden></main>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2>Let's talk about the role</h2>
+    <p>Open to Senior Backend, Laravel, Node.js and AI backend roles in Ahmedabad or remote across India.</p>
+    <div class="grid">
+      <div class="item"><span>Email</span><a href="mailto:ankit.purohit2042@gmail.com">ankit.purohit2042@gmail.com</a><br><button class="btn" id="copy" type="button">Copy email</button></div>
+      <div class="item"><span>Phone</span><a href="tel:+919522749437">+91 95227 49437</a></div>
+      <div class="item"><span>LinkedIn</span><a href="https://linkedin.com/in/ankitpurohit2042" target="_blank" rel="noopener">linkedin.com/in/ankitpurohit2042</a></div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Ankit Purohit · Ahmedabad, India</div></footer>
+
+<script>
+{
+const svcs=[
+  {t:"Laravel backends & REST APIs",d:"New APIs, backend modules and admin panels, or new features on an existing Laravel app. Clean, reusable code your team can maintain.",f:["REST API design","Admin panels","Modular Laravel","Auth & RBAC"]},
+  {t:"Speed up a slow app",d:"I find what makes your APIs and pages slow and fix it: queries, indexes, caching and background jobs. On past work this cut API response times by about 30–40%.",f:["Query optimisation","Indexing","Redis caching","Queues"]},
+  {t:"Zapier automation & custom apps",d:"Connect your product to thousands of apps with a custom Zapier app, or automate repetitive work in your business with Zapier workflows.",f:["Custom Zapier apps","Workflow automation","API connections"]},
+  {t:"Third-party integrations",d:"Connect your app to the outside services it depends on, with proper error handling, logging and notifications.",f:["API integrations","Email notifications","Background processing"]}
+];
+(document.getElementById('svc')||{}).innerHTML=svcs.map(x=>`<article class="sv"><h3>${x.t}</h3><p>${x.d}</p><ul class="tags">${x.f.map(y=>`<li>${y}</li>`).join('')}</ul></article>`).join('');
+const skills=[
+  ["Backend & APIs",["PHP","Laravel","OOP","MVC","RESTful APIs","Node.js","Express.js","Authentication","Authorisation","RBAC","API security"]],
+  ["Databases",["MySQL","PostgreSQL","Database design","SQL","Indexing","Query optimisation"]],
+  ["Automation & integrations",["Zapier","Zapier custom apps","Third-party API integrations"]],
+  ["Caching & processing",["Redis","Caching strategies","Queue systems","Background jobs"]],
+  ["Tools & infrastructure",["Git","GitHub","Docker","Docker Compose","Linux / Ubuntu","Apache","Nginx","Postman"]],
+  ["Frontend support",["JavaScript","HTML5","CSS3","jQuery","AJAX","Bootstrap"]]
+];
+document.getElementById('skillGrid').innerHTML=skills.map(([h,l])=>`<div><h3>${h}</h3><ul class="tags">${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const jobs=[
+  {co:"Indianic InfoTech Ltd",role:"Laravel Developer",from:[2025,1],to:null,when:"Jan 2025 – Present",pts:["Develop backend systems and REST APIs for production web applications using Laravel and PHP.","Design backend architecture, reusable modules, database workflows and admin-panel features.","Integrate third-party APIs and services that connect application workflows.","Optimise backend APIs and database queries, with roughly 30–40% faster response times in relevant workflows.","Work with developers and stakeholders on requirements, implementation, debugging and delivery."]},
+  {co:"Silvergrey Technologies",role:"Laravel Developer",from:[2024,3],to:[2024,12],when:"Mar 2024 – Dec 2024",pts:["Built and maintained backend systems and REST APIs for business applications.","Developed admin features, core backend modules, database operations and API integrations.","Improved API performance and response handling through backend and query-level optimisation."]},
+  {co:"Indianic InfoTech Ltd",role:"Laravel Developer",from:[2021,8],to:[2024,3],when:"Aug 2021 – Mar 2024",pts:["Developed and maintained REST APIs, backend modules and database-driven features.","Built reusable Laravel modules and shared backend components for consistent delivery.","Worked on API integrations, database operations, debugging and production issue resolution."]},
+  {co:"Vkaps IT Solution",role:"PHP / Laravel Developer",from:[2019,8],to:[2021,8],when:"Aug 2019 – Aug 2021",pts:["Developed Laravel applications, REST APIs, database structures and backend business logic.","Worked with PHP, MVC, MySQL, JavaScript, jQuery, AJAX and API-based integrations."]}
+];
+(document.getElementById('jobs')||{}).innerHTML=jobs.map(j=>`<div class="job"><div><h3>${j.role}</h3><p class="co">${j.co}</p><span class="when">${j.when}</span></div><ul>${j.pts.map(p=>`<li>${p}</li>`).join('')}</ul></div>`).join('');
+
+const now=new Date(),nowM=now.getFullYear()*12+now.getMonth();
+const m=a=>a?a[0]*12+a[1]-1:nowM;
+const t0=m([2019,8]),span=nowM-t0||1;
+const tones=["var(--red)","var(--ink)","color-mix(in srgb,var(--ink) 55%,var(--bg))","color-mix(in srgb,var(--ink) 30%,var(--bg))"];
+(document.getElementById('tl')||{}).innerHTML=jobs.map((j,i)=>{const a=m(j.from),b=m(j.to),l=(a-t0)/span*100,w=(b-a)/span*100;const fg=i===3?'var(--ink)':'var(--bg)';return `<div class="seg" style="left:${l}%;width:${w}%;background:${tones[i]};color:${i===0?'#fff':fg}" title="${j.co}, ${j.when}">${j.co.split(' ')[0]}</div>`}).join('');
+let ys='';for(let y=2020;y<=now.getFullYear();y++){const p=(y*12-t0)/span*100;if(p>2&&p<98)ys+=`<span style="left:${p}%">${y}</span>`}
+(document.getElementById('yrs')||{}).innerHTML=ys;
+
+const proj=[
+  {id:"wedding",t:"Wedding planning & vendor marketplace",k:"Professional · client under NDA",feat:true,stat:["~140","commits of my own"],
+   intro:"A multi-module Laravel 10 platform with a Vue 3 front end. Couples plan events, guest lists and RSVPs; wedding vendors manage leads, subscriptions and their teams; admins run the whole marketplace.",
+   facts:[["Type","Professional, client under NDA"],["My role","Laravel Developer"],["When","Jan–Mar 2024, May–Jun 2025"],["Team","Part of a larger dev team"]],
+   built:["Built the Support Ticket module end to end: tickets for customers, vendors and guests, threaded messages, image uploads with preview, file downloads and the close-ticket flow.","Sent ticket and account emails through queued jobs and notifications, with admin-editable email templates.","Added FAQ, FAQ category, newsletter and banner modules to the admin panel, using a modular (nwidart) architecture.","Worked on subscription features: free trial, expiry email notifications and invoice view.","Built admin data grids, dashboard pieces, and role, permission and location seeders.","Built Vue.js screens on the front end for support and account features.","Resolved SonarQube code-quality and security findings, including a weak-cryptography issue, and added queue debugging commands for the DevOps team."],
+   glance:[["Couples",["Onboarding and wedding details","Events and guest lists","RSVP invitations and stats","Seating tables","Vendor wishlist"]],["Vendors",["Onboarding, media and amenities","Lead preferences and lead inbox","Quote templates and reports","Team users, roles and tasks","Subscription plans"]],["Admin",["CMS pages and destinations","Services and sub-services","Coupons and plans","Email templates","Support tickets, roles and permissions"]]],
+   stack:["Laravel 10","Laravel Modules","Vue 3","REST APIs","Queues & jobs","Notifications","Spatie Media Library","Laratrust RBAC","SonarQube"],
+   platform:["Laravel 10","Vue 3","Vuex","PrimeVue","Sanctum & Passport","Stripe","Twilio","Google & Apple sign-in","AWS S3","DomPDF","Docker","GitLab CI"]},
+  {id:"pharma",t:"Pharmaceutical commerce & inventory backend",k:"Professional",stat:["~10","developers on the team"],
+   intro:"Backend and admin system for a pharmaceutical platform, built alongside a team of about 10 developers.",
+   facts:[["Type","Professional project"],["Team","About 10 developers"],["Focus","APIs, admin, inventory"]],
+   built:["Built the backend REST APIs behind the platform's product and inventory workflows.","Developed product and inventory modules plus the admin features used to run them day to day.","Added notification functionality to keep users informed of platform events.","Connected the platform's modules and services through system-wide API integrations."],
+   stack:["REST APIs","Admin panel","Inventory modules","Notifications","API integrations"]},
+  {id:"backend",t:"End-to-end backend system, designed and tuned",k:"Professional",stat:["30–40%","faster API responses*"],
+   intro:"Designed the backend of a business application, from architecture and core logic through to performance tuning.",
+   facts:[["Type","Professional project"],["Result","About 30–40% faster responses in relevant APIs"],["Focus","Architecture and performance"]],
+   built:["Designed the backend architecture and core business logic.","Built the admin features and multiple REST APIs.","Cut relevant API response times by about 30–40% through backend optimisation.","Optimised large-scale data processing and database operations."],
+   stack:["Backend architecture","REST APIs","Query optimisation","Data processing"]},
+  {id:"support",t:"Support desk with real-time chat",k:"Independent / learning project",ind:true,
+   intro:"A self-directed backend built on a modern Node.js and TypeScript stack. This is a learning project, not production employment work.",
+   facts:[["Type","Independent / learning"],["Stack","Node.js, TypeScript, PostgreSQL"]],
+   built:["Support tickets plus real-time communication between users and support staff.","Role-based access and permission management.","Authentication, authorisation and REST APIs.","PostgreSQL through Prisma, Redis, and a Docker-based setup."],
+   stack:["Node.js","Express.js","TypeScript","PostgreSQL","Prisma","Redis","Docker"]}
+];
+const tags=a=>`<ul class="tags">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const statH=p=>p.stat?`<div class="stat"><strong>${p.stat[0]}</strong><span>${p.stat[1]}</span></div>`:'';
+document.getElementById('proj').innerHTML=proj.map(p=>`<a class="card${p.feat?' feat':''}" href="#case-${p.id}"><span class="kind${p.ind?' ind':''}">${p.k}</span><h3>${p.t}</h3>${statH(p)}<p class="intro">${p.intro}</p>${tags(p.stack)}<span class="more">Read the case study →</span></a>`).join('');
+const home=document.getElementById('home'),cs=document.getElementById('case');
+const renderCase=p=>{const i=proj.indexOf(p),nx=proj[(i+1)%proj.length],pv=proj[(i+proj.length-1)%proj.length];
+  cs.innerHTML=`<div class="wrap"><a class="back" href="#projects">← All projects</a><div class="chead"><div><span class="kind${p.ind?' ind':''}">${p.k}</span><h2>${p.t}</h2><p class="lead">${p.intro}</p>${statH(p)}</div><dl class="cfacts">${p.facts.map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl></div>
+  <div class="cbody"><section><h3>What I built</h3><ul class="built">${p.built.map(x=>`<li>${x}</li>`).join('')}</ul></section><aside><h3>My tech on this project</h3>${tags(p.stack)}${p.platform?`<h3 class="mt">Wider platform stack</h3><p class="note">Used across the whole team's codebase, not all by me.</p>${tags(p.platform)}`:''}</aside></div>
+  ${p.glance?`<section class="glance"><h3>The platform at a glance</h3><div class="gcols">${p.glance.map(g=>`<div><h4>${g[0]}</h4><ul>${g[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div></section>`:''}
+  ${p.stat&&p.stat[1].includes('*')?`<p class="note">*Approximate improvement in relevant workflows after API and query optimisation.</p>`:''}
+  <nav class="pn" aria-label="More projects"><a href="#case-${pv.id}"><span>Previous</span>${pv.t}</a><a href="#case-${nx.id}"><span>Next</span>${nx.t}</a></nav></div>`};
+const route=()=>{const h=location.hash.slice(1),p=proj.find(x=>'case-'+x.id===h);
+  if(p){renderCase(p);home.hidden=true;cs.hidden=false;document.title=p.t+' · Ankit Purohit';window.scrollTo(0,0)}
+  else{const was=home.hidden;home.hidden=false;cs.hidden=true;document.title='Ankit Purohit Portfolio';const el=h&&document.getElementById(h);if(el)el.scrollIntoView();else if(was)window.scrollTo(0,0)}};
+addEventListener('hashchange',route);route();
+
+const btn=document.getElementById('copy');
+btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('ankit.purohit2042@gmail.com');btn.textContent='Copied'}catch(e){btn.textContent='Select the address above'}setTimeout(()=>{btn.textContent='Copy email'},2200)});
+
+const nodes=[
+  {a:"Client",b:"web · mobile · partner"},
+  {a:"Nginx",b:"web server"},
+  {a:"Laravel API",b:"also Node / Express",core:true},
+  {a:"Redis",b:"cache · queues"},
+  {a:"MySQL · PostgreSQL",b:"indexed, tuned queries"}
+];
+const s=document.getElementById('sys');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const horiz=W>=600,n=nodes.length;let pos=[],bw,bh;
+  if(horiz){const gap=Math.max(18,W*0.03);bw=Math.min(190,(W-gap*(n-1))/n);bh=80;const tot=bw*n+gap*(n-1),x0=(W-tot)/2;pos=nodes.map((_,i)=>[x0+i*(bw+gap)+bw/2,H/2])}
+  else{bw=Math.min(280,W-32);bh=56;const gap=(H-40-bh*n)/(n-1);pos=nodes.map((_,i)=>[W/2,20+bh/2+i*(bh+gap)])}
+  let d='M'+pos.map(p=>p.join(' ')).join(' L');
+  let out=`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>`;
+  out+=pos.slice(0,-1).map((p,i)=>{const q=pos[i+1];if(horiz){const x=p[0]+bw/2+(q[0]-p[0]-bw)/2;return `<path d="M${x-5} ${p[1]-6} L${x+3} ${p[1]} L${x-5} ${p[1]+6}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`}const y=p[1]+bh/2+(q[1]-p[1]-bh)/2;return `<path d="M${p[0]-6} ${y-4} L${p[0]} ${y+4} L${p[0]+6} ${y-4}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`}).join('');
+  out+=nodes.map((nd,i)=>{const [cx,cy]=pos[i],x=cx-bw/2,y=cy-bh/2;const fill=nd.core?'var(--red)':'var(--box)',tc=nd.core?'#fff':'var(--ink)',sc=nd.core?'#fff':'var(--mute)';const fs=bw<150?14:16;
+    return `<rect x="${x+4}" y="${y+5}" width="${bw}" height="${bh}" rx="8" fill="var(--line)"/><rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="8" fill="${fill}" stroke="${nd.core?'var(--red)':'var(--line)'}"/><text x="${cx}" y="${cy-(horiz?4:2)}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="${tc}">${nd.a}</text><text x="${cx}" y="${cy+(horiz?18:17)}" text-anchor="middle" font-size="13" fill="${sc}">${nd.b}</text>`}).join('');
+  out+=`<circle r="7" fill="var(--ink)" stroke="var(--bg)" stroke-width="3"${still?` cx="${pos[2][0]}" cy="${pos[2][1]-bh/2-12}"`:''}>${still?'':`<animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="linear" path="${d}"/>`}</circle>`;
+  s.innerHTML=out;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);draw();
+}
+</script>
+</body>
+</html>
