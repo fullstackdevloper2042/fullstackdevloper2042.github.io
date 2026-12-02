@@ -179,6 +179,18 @@ footer{background:var(--bg);color:var(--mute);border-top:1px solid var(--line);p
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
 /* interim until Step 2: no hero photo */
 .portrait,.badges.mob{display:none}
+/* === Ask Ankit AI: floating chatbot icon (visual only; chat logic comes in the next phase) === */
+.askai{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:15;width:56px;height:56px;padding:0;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--cyan) 55%,var(--bg));background:linear-gradient(145deg,var(--accent),color-mix(in srgb,var(--accent) 45%,var(--bg)));color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 0 18px color-mix(in srgb,var(--accent) 55%,transparent),0 0 0 4px color-mix(in srgb,var(--bg) 70%,transparent);transition:transform .2s ease,box-shadow .2s ease}
+.askai svg{width:28px;height:28px;display:block}
+.askai::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid var(--cyan);opacity:0;animation:askai-pulse 3.2s ease-out infinite;pointer-events:none}
+.askai:hover,.askai:focus-visible{transform:translateY(-3px) scale(1.06);box-shadow:0 0 26px color-mix(in srgb,var(--cyan) 55%,transparent),0 0 0 4px color-mix(in srgb,var(--bg) 70%,transparent)}
+.askai:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+.askai .tip{position:absolute;right:calc(100% + 12px);top:50%;transform:translate(6px,-50%);padding:6px 12px;border-radius:8px;background:var(--panel);border:1px solid var(--line);color:var(--ink);font:600 13px/1.4 Inter,system-ui,sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+.askai:hover .tip,.askai:focus-visible .tip{opacity:1;transform:translate(0,-50%)}
+@keyframes askai-pulse{0%{transform:scale(.92);opacity:.55}70%,100%{transform:scale(1.35);opacity:0}}
+@media(max-width:600px){.askai{width:52px;height:52px;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom))}.askai .tip{display:none}footer{padding-bottom:84px}}
+@media(prefers-reduced-motion:reduce){.askai::before{animation:none}.askai,.askai .tip{transition:none}.askai:hover,.askai:focus-visible{transform:none}}
+/* === end Ask Ankit AI icon CSS === */
 </style>
 </head>
 <body>
@@ -284,6 +296,12 @@ footer{background:var(--bg);color:var(--mute);border-top:1px solid var(--line);p
   </div>
 </section>
 <footer><div class="wrap">© 2026 Ankit Purohit · Ahmedabad, India</div></footer>
+<!-- === Ask Ankit AI: floating chatbot icon. Visual only: extend by wiring a click handler / chat panel here === -->
+<button type="button" class="askai" id="askai" aria-label="Ask Ankit AI">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6l-4 3.5V17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M12 8.2l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="var(--cyan)" stroke="var(--cyan)" stroke-width="1"/></svg>
+<span class="tip" aria-hidden="true">Ask Ankit AI</span>
+</button>
+<!-- === end Ask Ankit AI icon === -->
 
 <script>
 {
