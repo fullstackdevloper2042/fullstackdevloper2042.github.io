@@ -1,0 +1,38 @@
+# Ask Ankit AI gateway. NOTHING secret belongs in this file (it is committed to a public repo).
+#
+# Secrets (set with `wrangler secret put <NAME>`, never in git, never in browser code):
+#   APPS_SCRIPT_URL        the Apps Script Web App /exec URL
+#   WORKER_SHARED_SECRET   must equal the WORKER_SHARED_SECRET Script Property in Apps Script
+#
+# Local development: copy .dev.vars.example to .dev.vars (git-ignored).
+
+name = "ask-ankit-ai"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+[vars]
+# Exact origins allowed to call this API (comma separated). Only the portfolio.
+ALLOWED_ORIGINS = "https://ankit-purohit.in"
+
+# Do not retain per-request invocation logs on Cloudflare's side.
+[observability]
+enabled = false
+
+# OPTIONAL: Cloudflare Rate Limiting bindings (needs Wrangler 4.36+). DISABLED on purpose: Cloudflare's documentation does not
+# state whether the binding is available on the Free plan, so it is not enabled until that is confirmed (see docs/DEPLOYMENT.md).
+# The built-in per-isolate limiter always runs. Counts are per Cloudflare location and eventually consistent (not a strict global limit).
+# To enable after confirming your plan: uncomment, then `npx wrangler deploy`.
+# [[ratelimits]]
+# name = "SESSION_LIMITER"
+# namespace_id = "1001"
+#   [ratelimits.simple]
+#   limit = 20
+#   period = 60
+#
+# [[ratelimits]]
+# name = "ORIGIN_LIMITER"
+# namespace_id = "1002"
+#   [ratelimits.simple]
+#   limit = 120
+#   period = 60

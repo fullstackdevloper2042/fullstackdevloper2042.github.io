@@ -192,6 +192,7 @@ footer{background:var(--bg);color:var(--mute);border-top:1px solid var(--line);p
 @media(prefers-reduced-motion:reduce){.askai::before{animation:none}.askai,.askai .tip{transition:none}.askai:hover,.askai:focus-visible{transform:none}}
 /* === end Ask Ankit AI icon CSS === */
 </style>
+<link rel="stylesheet" href="chatbot/chatbot.css">
 </head>
 <body>
 <nav aria-label="Main">
@@ -414,5 +415,9 @@ const draw=()=>{
 const ro=new ResizeObserver(draw);ro.observe(s);draw();
 }
 </script>
+<!-- Ask Ankit AI chat panel (Phase 3: local FAQ engine) -->
+<script src="chatbot/config.js" defer></script>
+<script src="chatbot/faq-engine.js" defer></script>
+<script src="chatbot/chatbot.js" defer></script>
 </body>
 </html>

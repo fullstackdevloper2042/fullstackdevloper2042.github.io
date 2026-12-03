@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "timestampFormat": "ISO-8601 UTC string (new Date().toISOString()), stored as plain text",
+  "retentionDays": { "Messages": 90, "Conversations": 90, "Feedback": 180, "Analytics": 365 },
+  "limits": { "messageChars": 500, "contextMessages": 6, "feedbackCommentChars": 300, "storedMessageChars": 2000 },
+  "sheets": {
+    "Conversations": ["conversation_id", "session_id", "started_at", "last_activity", "status", "source"],
+    "Messages": ["message_id", "conversation_id", "role", "message", "provider", "timestamp"],
+    "Analytics": ["date", "total_messages", "ai_requests", "faq_requests", "errors"],
+    "Feedback": ["feedback_id", "conversation_id", "rating", "comment", "timestamp"]
+  },
+  "enums": {
+    "Conversations.status": ["active", "cleared", "deleted"],
+    "Messages.role": ["user", "assistant"],
+    "Messages.provider": ["gemini", "faq", "none"],
+    "Feedback.rating": [1, -1]
+  }
+}
