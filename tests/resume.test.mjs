@@ -17,7 +17,7 @@ const decode = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&g
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const pageText = normalize(decode(html.slice(html.indexOf('<body')).replace(/<script[\s\S]*?<\/script>/g, '').replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ')));
 const d = loadResume();
-const FORBIDDEN = ['Meilisearch', '40M', '30–40', '~140', 'commits of my own', 'resume source records', 'Senior Laravel', 'DataTables'];
+const FORBIDDEN = ['Meilisearch', '40M', '30–40', '~140', 'commits of my own', 'resume source records', 'Senior Laravel', 'DataTables', 'Socket.IO', 'BullMQ', 'Fashion multi-vendor', 'verified experience'];
 const allStrings = (d) => [d.summary, ...d.skills.flatMap((g) => [g.group, ...g.items, g.note || '']), ...d.experience.flatMap((e) => [e.company, e.title, e.dates, ...e.bullets]), ...d.projects.flatMap((p) => [p.name, p.label, ...p.bullets]), d.education.degree, d.education.institution, d.education.years].filter(Boolean);
 
 // ---------- draft data ----------
@@ -33,6 +33,14 @@ t('every approval item has an id, fact, basis and question; ids are unique', () 
 t('excluded claims are recorded and none of them appears in the resume data', () => {
   ['40M', 'Meilisearch', '140 commits', '30–40%', 'resume source records'].forEach((c) => assert.ok(d.excludedClaims.some((x) => x.claim.includes(c)), 'not recorded as excluded: ' + c));
   const blob = allStrings(d).join('\n'); FORBIDDEN.forEach((f) => assert.ok(!blob.includes(f), 'resume data contains: ' + f));
+});
+t('held claims and deferred skills are recorded, and none of the held items is on the page', () => {
+  assert.ok(d.heldClaims.length >= 5);
+  d.heldClaims.forEach((h) => { assert.ok(/^H\d+$/.test(h.id), h.id); ['claim', 'where', 'reason'].forEach((k) => assert.ok(h[k] && h[k].length > 10, h.id + '.' + k)); });
+  ['Fashion multi-vendor', 'Socket.IO', 'BullMQ'].forEach((c) => assert.ok(d.heldClaims.some((h) => h.claim.includes(c)), 'not recorded as held: ' + c));
+  ['Fashion multi-vendor', 'Socket.IO', 'BullMQ'].forEach((c) => assert.ok(!html.includes(c), 'held claim is on the page: ' + c));
+  assert.ok(d.deferredSkills.items.length > 3);
+  const resumeSkills = new Set(d.skills.flatMap((g) => g.items)); d.deferredSkills.items.forEach((x) => assert.ok(!resumeSkills.has(x), 'deferred skill is also in the resume: ' + x));
 });
 t('RESUME_DRAFT.md is generated from the JSON and up to date', () => {
   assert.strictEqual(fs.readFileSync(MD_PATH, 'utf8'), renderMarkdown(d));
@@ -61,7 +69,7 @@ t('PDF text layer has no control characters and proper bullets and dashes', () =
 t('PDF text contains the full resume content in reading order', () => {
   const order = [d.header.name.toUpperCase(), 'PROFESSIONAL SUMMARY', 'CORE TECHNICAL SKILLS', 'PROFESSIONAL EXPERIENCE', 'SELECTED PROJECTS', 'EDUCATION'];
   let last = -1; order.forEach((h) => { const i = ntext.indexOf(h); assert.ok(i > last, 'section out of order or missing: ' + h); last = i; });
-  [d.header.email, d.header.phone, d.header.linkedin, d.header.website, d.summary, ...d.experience.flatMap((e) => [`${e.company} | ${e.title} | ${e.dates}`, ...e.bullets]), ...d.projects.flatMap((p) => [`${p.name} (${p.label})`, ...p.bullets]), ...d.skills.map((g) => g.items.join(', '))]
+  [d.header.email, d.header.phone, d.header.linkedin, d.header.github, d.header.website, d.summary, ...d.experience.flatMap((e) => [`${e.company} | ${e.title} | ${e.dates}`, ...e.bullets]), ...d.projects.flatMap((p) => [`${p.name} (${p.label})`, ...p.bullets]), ...d.skills.map((g) => g.items.join(', '))]
     .forEach((s) => assert.ok(ntext.includes(normalize(s)), 'not in extracted PDF text: ' + s.slice(0, 60)));
 });
 t('PDF text contains none of the excluded claims; the draft banner appears only on the draft copy', () => {
@@ -74,22 +82,27 @@ t('PDF extraction is line-oriented: the name line comes first and is readable', 
 
 // ---------- page / resume parity ----------
 t('every resume bullet, role, date and project name is also on the page', () => {
-  const must = [...d.experience.flatMap((e) => [e.company, e.title, e.dates, ...e.bullets]), ...d.projects.flatMap((p) => [p.name, p.label.replace('Professional, client under NDA', 'Professional · client under NDA'), ...p.bullets]), d.education.degree, d.education.institution, d.education.years, d.header.email, d.header.phone, d.header.linkedin, d.header.location.split(',')[0]];
+  const must = [...d.experience.flatMap((e) => [e.company, e.title, e.dates, ...e.bullets]), ...d.projects.flatMap((p) => [p.name, p.label, ...p.bullets]), d.education.degree, d.education.institution, d.education.years, d.header.email, d.header.phone, d.header.linkedin, d.header.github, d.header.location.split(',')[0]];
   const missing = must.filter((s) => !pageText.includes(normalize(s))); assert.deepStrictEqual(missing, [], 'resume facts not on the page: ' + missing.join(' | '));
 });
-t('every skill in the resume is on the page, and every strongest-tier page skill is in the resume', () => {
-  d.skills.flatMap((g) => g.items).forEach((s) => assert.ok(pageText.includes(normalize(s)), 'skill not on page: ' + s));
-  const strong = [...html.match(/<ul class="strong-grid">([\s\S]*?)<\/ul>/)[1].matchAll(/<li[^>]*>([^<]*)<\/li>/g)].map((m) => decode(m[1]));
-  const resumeSkills = new Set(d.skills.flatMap((g) => g.items)); strong.forEach((s) => assert.ok(resumeSkills.has(s), 'page skill missing from resume: ' + s));
+t('the resume skills and the page skills are the same set (no skill on one side only)', () => {
+  const skillsHtml = html.slice(html.indexOf('id="skills"'), html.indexOf('id="projects"'));
+  const pageSkills = [...skillsHtml.matchAll(/<span class="tag[^"]*">([^<]*)<\/span>/g)].map((m) => decode(m[1])).sort();
+  const resumeSkills = d.skills.flatMap((g) => g.items).sort();
+  assert.deepStrictEqual(resumeSkills, pageSkills);
 });
 t('the page lists exactly the resume employment entries (same order, titles, dates)', () => {
-  const jobs = [...html.matchAll(/<article class="job"[^>]*data-co="([^"]*)" data-when="([^"]*)">\s*<div><h3>([^<]*)<\/h3>/g)].map((m) => [decode(m[1]), decode(m[2]), decode(m[3])]);
+  const jobs = [...html.matchAll(/<article class="role"><div class="dates">([^<]*)<\/div><div><h3>([^<]*)<\/h3><p class="company">([^<]*)<\/p>/g)].map((m) => [decode(m[3]), decode(m[1]), decode(m[2])]);
   assert.deepStrictEqual(jobs, d.experience.map((e) => [e.company, e.dates, e.title]));
+});
+t('the page lists exactly the resume projects with the same labels', () => {
+  const projects = [...html.matchAll(/<span class="pill[^"]*">([^<]*)<\/span><span class="mono">CASE \d+<\/span><\/div>\s*<h3>([^<]*)<\/h3>/g)].map((m) => [decode(m[2]), decode(m[1])]);
+  assert.deepStrictEqual(projects, d.projects.map((p) => [p.name, p.label]));
 });
 t('resume and page agree on the experience claim and the Node.js distinction', () => {
   assert.ok(d.summary.includes('6+ years') && pageText.includes('6+ years'));
-  assert.ok(/Node\.js, Express\.js and TypeScript in independent projects/.test(d.summary));
-  assert.ok(/Professional roles so far have been PHP and Laravel/.test(d.skills.find((g) => g.group === 'Hands-on').note));
+  assert.ok(/Node\.js, Express\.js and TypeScript through engineering projects/.test(d.summary) && /not professional employment/.test(d.skills.find((g) => g.group === 'Node.js project work').note));
+  assert.ok(/not represented as professional Node\.js employment/.test(pageText), 'the page must state the Node.js distinction too');
 });
 
 // ---------- the published PDF ----------

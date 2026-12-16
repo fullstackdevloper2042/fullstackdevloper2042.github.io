@@ -4,7 +4,7 @@ Personal portfolio site for Ankit Purohit (backend software engineer), published
 
 > **Status:** the site is a static page, readable without JavaScript. The chatbot is **detached**: `index.html` does not load anything from `chatbot/`, so no chat widget appears and nothing is sent to any server. The chatbot code, the Cloudflare Worker and the Apps Script backend are implemented and tested locally, but not integrated; per [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) the Worker has **not** been deployed and no AI provider is enabled. Check your own accounts before assuming otherwise.
 >
-> The published resume is **pending approval**: see [docs/resume/RESUME_DRAFT.md](docs/resume/RESUME_DRAFT.md).
+> The published resume is **pending approval**: see [docs/resume/RESUME_DRAFT.md](docs/resume/RESUME_DRAFT.md). Until it is approved, `Ankit_Purohit_Resume.pdf` is still the earlier file and does not match the current page; `scripts/build-resume.mjs` refuses to publish a new one while the draft is unapproved.
 
 ## Architecture
 
@@ -15,7 +15,7 @@ Browser (portfolio)
   -> private Google Sheet    (data model: backend/schema.json)
 ```
 
-- **Frontend:** a single static `index.html` (inline CSS and a little JS, no build step). Experience, skills, projects and case studies are plain HTML; JavaScript only adds the timeline, case-study routing, menu and resume dialog. The `chatbot/` widget (vanilla JS, FAQ engine) exists in the repository but is detached from the page.
+- **Frontend:** a single static `index.html` (inline CSS and a little JS, no build step). Experience, skills and projects are plain HTML and readable without JavaScript; the only script is the mobile menu toggle. The page was integrated from the "Portfolio Ready Kit", with unconfirmed claims held back (see [docs/resume/RESUME_DRAFT.md](docs/resume/RESUME_DRAFT.md)). The `chatbot/` widget (vanilla JS, FAQ engine) exists in the repository but is detached from the page.
 - **Gateway (Worker):** origin allow-list, JSON-only, 4 KB body limit, input validation, best-effort rate limits, adds the shared secret server-side.
 - **Backend (Apps Script):** authenticates the Worker, stores conversations in Google Sheets, retention job, optional AI providers (Gemini, OpenAI, Claude adapters are inert placeholders; AI is off by default).
 

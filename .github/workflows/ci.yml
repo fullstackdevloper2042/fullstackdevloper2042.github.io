@@ -31,3 +31,5 @@ jobs:
         run: node tests/site.test.js
       - name: Resume draft, PDF extraction and page parity
         run: node tests/resume.test.mjs
+      - name: Resume review document is up to date
+        run: node scripts/build-resume.mjs --check
