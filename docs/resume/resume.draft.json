@@ -2,6 +2,10 @@
   "status": "DRAFT",
   "approvedBy": null,
   "approvedOn": null,
+  "publishedResume": {
+    "status": "NONE",
+    "note": "No final resume PDF is published. The earlier Ankit_Purohit_Resume.pdf was deleted on 2026-12-16 because it contained excluded claims (it remains in git history). The site offers \"Request resume\" email links until this draft is approved."
+  },
   "header": {
     "name": "Ankit Purohit",
     "headline": "Backend Engineer | PHP, Laravel, REST APIs",
@@ -106,7 +110,7 @@
     "items": ["Queues & background jobs", "Zapier custom apps", "Nginx / Apache", "Postman", "Docker Compose", "Linux / Ubuntu", "Bootstrap", "HTML5", "CSS3", "Backend architecture", "Git & GitHub"]
   },
   "conflicts": [
-    { "topic": "Which resume the previous site served", "detail": "\"View Resume\" and \"Download PDF\" used a 1-page PDF embedded in index.html as Base64. The file Ankit_Purohit_Resume.pdf (2 pages) was not linked and had different content." },
+    { "topic": "Which resume the previous site served", "detail": "\"View Resume\" and \"Download PDF\" used a 1-page PDF embedded in index.html as Base64. The file Ankit_Purohit_Resume.pdf (2 pages) was not linked and had different content. It has since been deleted." },
     { "topic": "Independent projects", "detail": "The embedded PDF listed three projects the site never showed (40M-record search, DataTables admin, Zapier automation). The standalone PDF listed only the support desk." },
     { "topic": "Metadata", "detail": "The standalone PDF has no title or author (\"(anonymous)\"). Neither old PDF declares a language." },
     { "topic": "Bullet glyph", "detail": "Both old PDFs write bullets as the DEL control code (octal 177), which some text extractors return as a control character." },

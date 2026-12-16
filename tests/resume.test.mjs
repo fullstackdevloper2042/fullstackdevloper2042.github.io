@@ -1,11 +1,13 @@
 // Run: node tests/resume.test.mjs
 // Resume draft integrity, PDF text extraction, and page/resume parity. No network, no files written.
-// The published PDF (Ankit_Purohit_Resume.pdf) is only enforced once docs/resume/resume.draft.json is APPROVED;
-// until then those checks are reported as PENDING (not hidden, not passed).
+// While docs/resume/resume.draft.json is a DRAFT, NO resume PDF may exist in the repository (it would be published by GitHub Pages).
+// Once the draft is APPROVED, the published PDF (Ankit_Purohit_Resume.pdf) must exist and is checked against the resume and the page.
 import assert from 'node:assert';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import os from 'node:os';
+import { spawnSync } from 'node:child_process';
 import { loadResume, renderMarkdown, buildPdf, isApproved, MD_PATH, PUBLISHED_PDF } from '../scripts/build-resume.mjs';
 import { pdfText, pdfLines, normalize, controlChars, pdfInfo } from './pdf-text.mjs';
 
@@ -120,22 +122,32 @@ t('resume and page agree on the experience claim and the Node.js distinction', (
 // ---------- the published PDF ----------
 const published = path.join(root, PUBLISHED_PDF);
 t('the page does not link the unapproved resume PDF (resume CTAs are email requests)', () => { assert.ok(!/\.pdf/i.test(html.replace(/<script[\s\S]*?<\/script>/g, ''))); assert.ok((html.match(/subject=Resume%20request/g) || []).length === 3); });
+const findPdfs = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (['node_modules', '.git'].includes(e.name) ? [] : e.isDirectory() ? findPdfs(path.join(dir, e.name)) : /\.pdf$/i.test(e.name) ? [path.relative(root, path.join(dir, e.name))] : []));
 if (isApproved(d)) {
-  const pub = fs.readFileSync(published), ptext = normalize(pdfText(pub));
+  t('APPROVED: the published PDF exists', () => { assert.ok(fs.existsSync(published), PUBLISHED_PDF + ' must be published once the resume is approved'); });
+  const pub = fs.existsSync(published) ? fs.readFileSync(published) : null, ptext = pub ? normalize(pdfText(pub)) : '';
   t('APPROVED: published PDF text matches the approved resume and has no excluded claims or control characters', () => {
+    assert.ok(pub, 'published PDF missing');
     assert.deepStrictEqual(controlChars(pdfText(pub)), []); FORBIDDEN.forEach((f) => assert.ok(!ptext.includes(f), f));
     allStrings(d).filter((s) => s.length > 3).forEach((s) => assert.ok(ptext.includes(normalize(s)), 'missing from published PDF: ' + s.slice(0, 60)));
     const info = pdfInfo(pub); assert.ok(info.lang && info.title && info.author && !/anonymous/.test(info.title + info.author));
   });
 } else {
+  t('DRAFT: no resume PDF is published (none in the repository, and the site URL has no file behind it)', () => {
+    assert.ok(!fs.existsSync(published), PUBLISHED_PDF + ' must not exist while the resume is a draft');
+    assert.deepStrictEqual(findPdfs(root), [], 'unexpected PDF files in the repository');
+    assert.strictEqual(d.publishedResume && d.publishedResume.status, 'NONE', 'resume.draft.json must record that no PDF is published');
+    assert.ok(fs.readFileSync(MD_PATH, 'utf8').includes('Published resume PDF: NONE'));
+  });
+  t('DRAFT: the README states that no final resume PDF is published', () => { assert.ok(/No final resume PDF is currently published/.test(fs.readFileSync(path.join(root, 'README.md'), 'utf8'))); });
+  t('DRAFT: the approval gate still refuses to write the published PDF', () => {
+    assert.ok(!isApproved(d) && d.approvedBy === null && d.approvedOn === null);
+    const r = spawnSync(process.execPath, [path.join(root, 'scripts/build-resume.mjs'), '--pdf', path.join(os.tmpdir(), PUBLISHED_PDF)], { encoding: 'utf8' });
+    assert.notStrictEqual(r.status, 0); assert.ok(/not approved/.test(r.stderr)); assert.ok(!fs.existsSync(path.join(os.tmpdir(), PUBLISHED_PDF)), 'gate wrote a file');
+  });
   pending++;
-  const pub = fs.readFileSync(published), ptxt = pdfText(pub), flags = [];
-  FORBIDDEN.forEach((f) => { if (normalize(ptxt).includes(f)) flags.push(f); });
-  if (controlChars(ptxt).length) flags.push('control characters in text layer');
-  const info = pdfInfo(pub);
-  console.log('PENDING  published PDF checks are not enforced: resume status is ' + d.status + ' (approval required).');
-  console.log('         INFO the current ' + PUBLISHED_PDF + ' (' + info.pages + ' page(s), title ' + JSON.stringify(info.title) + ', lang ' + JSON.stringify(info.lang) + ') would FAIL these checks: ' + (flags.length ? flags.join(', ') : 'none') + '.');
-  console.log('         Replace it only after approval: node scripts/build-resume.mjs --pdf ' + PUBLISHED_PDF);
+  console.log('PENDING  published-PDF content checks are not enforced: resume status is ' + d.status + ' and no PDF is published (approval required).');
+  console.log('         To publish after approval: node scripts/build-resume.mjs --pdf ' + PUBLISHED_PDF + ', then switch the Request resume links back to the PDF.');
 }
 
 console.log(pass + ' passed, ' + fail + ' failed' + (pending ? ', ' + pending + ' pending (resume not approved)' : ''));

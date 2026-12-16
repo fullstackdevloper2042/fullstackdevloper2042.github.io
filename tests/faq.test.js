@@ -93,7 +93,7 @@ check('HTML in input never appears in answers', () => {
   assert.ok(r.text.indexOf('<img') === -1);
 });
 check('all link hrefs use allowed schemes', () => {
-  const ok = /^(https:\/\/|mailto:|tel:|#|Ankit_Purohit_Resume\.pdf$)/;
+  const ok = /^(https:\/\/|mailto:|tel:|#)/;
   const all = kb.contact.concat(...kb.entries.map(e => Array.isArray(e.links) ? e.links : []));
   all.forEach(l => assert.ok(ok.test(l.href), l.href));
 });
