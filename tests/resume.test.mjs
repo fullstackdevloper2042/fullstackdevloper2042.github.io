@@ -85,6 +85,18 @@ t('every resume bullet, role, date and project name is also on the page', () => 
   const must = [...d.experience.flatMap((e) => [e.company, e.title, e.dates, ...e.bullets]), ...d.projects.flatMap((p) => [p.name, p.label, ...p.bullets]), d.education.degree, d.education.institution, d.education.years, d.header.email, d.header.phone, d.header.linkedin, d.header.github, d.header.location.split(',')[0]];
   const missing = must.filter((s) => !pageText.includes(normalize(s))); assert.deepStrictEqual(missing, [], 'resume facts not on the page: ' + missing.join(' | '));
 });
+t('availability section: present, on the page, in the review document and in the PDF, with no exact date', () => {
+  const a = d.availability; assert.ok(a);
+  assert.strictEqual(a.summary, 'Serving notice period; expected to join from January 2027.');
+  assert.ok(pageText.includes(a.summary), 'page must state the same availability text');
+  assert.ok(ntext.includes('Availability: ' + a.summary), 'PDF must include availability');
+  assert.ok(fs.readFileSync(MD_PATH, 'utf8').includes('### Availability') && fs.readFileSync(MD_PATH, 'utf8').includes(a.summary));
+  assert.strictEqual(a.expectedLastWorkingDay, 'End of December 2026'); assert.ok(!/\d/.test(a.expectedLastWorkingDay.replace('2026', '')), 'no exact day');
+  assert.strictEqual(a.employmentDates, d.experience[0].dates); assert.strictEqual(d.experience[0].dates, 'Jan 2025 – Present');
+  assert.ok(a.currentEmployer === d.experience[0].company && a.currentDesignation === d.experience[0].title);
+  assert.ok(d.approvalItems.some((x) => x.id === 'A14'), 'availability needs an approval item');
+  assert.strictEqual(d.status, 'DRAFT'); assert.strictEqual(d.approvedBy, null);
+});
 t('the resume skills and the page skills are the same set (no skill on one side only)', () => {
   const skillsHtml = html.slice(html.indexOf('id="skills"'), html.indexOf('id="projects"'));
   const pageSkills = [...skillsHtml.matchAll(/<span class="tag[^"]*">([^<]*)<\/span>/g)].map((m) => decode(m[1])).sort();
@@ -107,7 +119,7 @@ t('resume and page agree on the experience claim and the Node.js distinction', (
 
 // ---------- the published PDF ----------
 const published = path.join(root, PUBLISHED_PDF);
-t('the published PDF exists at the single URL the site links to', () => { assert.ok(fs.existsSync(published)); });
+t('the page does not link the unapproved resume PDF (resume CTAs are email requests)', () => { assert.ok(!/\.pdf/i.test(html.replace(/<script[\s\S]*?<\/script>/g, ''))); assert.ok((html.match(/subject=Resume%20request/g) || []).length === 3); });
 if (isApproved(d)) {
   const pub = fs.readFileSync(published), ptext = normalize(pdfText(pub));
   t('APPROVED: published PDF text matches the approved resume and has no excluded claims or control characters', () => {

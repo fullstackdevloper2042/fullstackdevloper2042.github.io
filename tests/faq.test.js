@@ -97,6 +97,13 @@ check('all link hrefs use allowed schemes', () => {
   const all = kb.contact.concat(...kb.entries.map(e => Array.isArray(e.links) ? e.links : []));
   all.forEach(l => assert.ok(ok.test(l.href), l.href));
 });
+check('KB availability states the notice period, and the resume entry is an email request (no stale PDF)', () => {
+  const by = Object.fromEntries(kb.entries.map(e => [e.id, e]));
+  assert.ok(/serving a notice period/.test(by.availability.answer) && /January 2027/.test(by.availability.answer));
+  assert.ok(!/last working day/i.test(JSON.stringify(kb)));
+  assert.ok(/on request/.test(by.resume.answer) && by.resume.links.every(l => /^mailto:/.test(l.href)));
+  assert.ok(!JSON.stringify(kb).includes('Ankit_Purohit_Resume.pdf'));
+});
 check('entry ids are unique and every entry has an answer', () => {
   const ids = kb.entries.map(e => e.id);
   assert.strictEqual(new Set(ids).size, ids.length);
@@ -116,7 +123,8 @@ check('every in-page link in the KB points at an element that exists on the port
 const facts = ['ankit.purohit2042@gmail.com', '+91 95227 49437', 'linkedin.com/in/ankitpurohit2042', 'Jan 2025 – Present', 'Mar 2024 – Dec 2024',
   'Aug 2021 – Mar 2024', 'Aug 2019 – Aug 2021', 'Malwa Institute of Technology, Indore', '2014 – 2018', '6+ years', 'approximately 10 developers', 'Ahmedabad',
   'IndiaNIC Infotech Ltd', 'Silvergrey Technologies', 'Vkaps IT Solution', 'Backend Engineer and Laravel-focused opportunities', 'Senior Backend Engineer',
-  'not represented as professional Node.js employment', 'client confidential', 'not all of it was my work'];
+  'not represented as professional Node.js employment', 'client confidential', 'not all of it was my work',
+  'Serving notice period; expected to join from January 2027.', 'Request resume'];
 facts.forEach(f => check('portfolio contains "' + f + '"', () => assert.ok(html.indexOf(f) !== -1)));
 check('KB quotes each fact it relies on', () => {
   const s = JSON.stringify(kb);

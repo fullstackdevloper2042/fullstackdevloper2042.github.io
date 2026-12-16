@@ -12,6 +12,17 @@
     "github": "github.com/fullstackdevloper2042",
     "website": "ankit-purohit.in"
   },
+  "availability": {
+    "summary": "Serving notice period; expected to join from January 2027.",
+    "status": "Serving notice period",
+    "resignation": "Submitted",
+    "currentEmployer": "IndiaNIC Infotech Ltd",
+    "currentDesignation": "Laravel Developer",
+    "employmentDates": "Jan 2025 – Present",
+    "expectedLastWorkingDay": "End of December 2026",
+    "expectedJoining": "January 2027, subject to formal release",
+    "note": "Stated by Ankit on 2026-12-16. No exact last working day is recorded anywhere. Employment dates stay \"Jan 2025 – Present\" until the release is formalised."
+  },
   "summary": "Backend engineer with 6+ years of professional experience building production web applications and backend features using PHP and Laravel. Experienced in REST API development, reusable modules, relational database workflows, authentication and authorization, admin functionality and third-party integrations. Hands-on with Node.js, Express.js and TypeScript through engineering projects; this project work is presented separately from professional employment.",
   "skills": [
     { "group": "Professional backend", "items": ["PHP", "Laravel", "REST APIs", "OOP · MVC", "Authentication", "RBAC", "API integrations", "Backend modules"] },
@@ -69,7 +80,8 @@
     { "id": "A10", "fact": "Skills present only in the old PDFs: API security, Agile/Scrum, caching strategies, database design, SQL queries, code quality, queue systems", "basis": "Not included in this draft.", "question": "Approve any you can support, and say where each was used." },
     { "id": "A11", "fact": "Public contact details (email, phone, LinkedIn, GitHub profile) and the website ankit-purohit.in", "basis": "Already public on the site. The GitHub profile URL was added by the Ready Kit.", "question": "Confirm they should appear on the PDF, that the GitHub profile is yours and should be linked, and that the domain serves this site over HTTPS." },
     { "id": "A12", "fact": "Headline \"Backend Engineer\"", "basis": "Employment titles are \"Laravel Developer\" / \"PHP / Laravel Developer\"; the old embedded PDF used \"Senior Laravel / Backend Developer\". The page lists \"Senior Backend Engineer · Laravel Engineer\" only as target roles.", "question": "Confirm the headline and the target-role wording." },
-    { "id": "A13", "fact": "Employer name spelling: \"IndiaNIC Infotech Ltd\"", "basis": "The Ready Kit page and PDF use this spelling; the previous site, chatbot knowledge base and both old PDFs wrote \"Indianic InfoTech Ltd\". No source states which is on your offer letter.", "question": "What is the exact legal name of the employer, as on your offer or relieving letter?" }
+    { "id": "A13", "fact": "Employer name spelling: \"IndiaNIC Infotech Ltd\"", "basis": "The Ready Kit page and PDF use this spelling; the previous site, chatbot knowledge base and both old PDFs wrote \"Indianic InfoTech Ltd\". No source states which is on your offer letter.", "question": "What is the exact legal name of the employer, as on your offer or relieving letter?" },
+    { "id": "A14", "fact": "Availability: \"Serving notice period; expected to join from January 2027.\" (resignation submitted; expected last working day End of December 2026; joining January 2027, subject to formal release)", "basis": "Stated by Ankit in the update request of 2026-12-16. No document in the repository (for example a resignation acknowledgement or release letter) supports it.", "question": "Do you want your notice status public on the site and PDF? Update the wording, and the employment end date, only once the last working day and joining date are formally confirmed." }
   ],
   "excludedClaims": [
     { "claim": "Fast search system for 40M+ records (Laravel + Meilisearch)", "where": "Old embedded PDF only", "reason": "No evidence in the repository, site or chatbot knowledge base." },

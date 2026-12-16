@@ -171,12 +171,22 @@ check('favicon asset exists and is a valid SVG', () => {
 check('every local file the page references exists', () => {
   [...noScript.matchAll(/(?:href|src)="([^"#:]+)"/g)].map((m) => m[1]).filter((u) => !/^(https?|mailto|tel):/.test(u)).forEach((u) => assert.ok(fs.existsSync(path.join(root, u)), 'missing file: ' + u));
 });
-check('every resume link uses the single direct PDF URL', () => {
-  const urls = [...noScript.matchAll(/href="([^"]*\.pdf)"/g)].map((m) => m[1]);
-  assert.ok(urls.length >= 3, 'nav, hero and contact resume links expected');
-  assert.deepStrictEqual([...new Set(urls)], ['Ankit_Purohit_Resume.pdf']);
-  assert.ok(/<a class="nav-cta" href="Ankit_Purohit_Resume\.pdf"/.test(html));
-  assert.ok(/download="Ankit_Purohit_Resume\.pdf"/.test(html));
+check('the unapproved resume PDF is not linked: every resume CTA is an email request', () => {
+  assert.ok(!/\.pdf/i.test(noScript), 'the page must not reference any PDF while the resume is a draft');
+  assert.ok(!/\bdownload=/.test(noScript), 'no download links');
+  const mail = [...noScript.matchAll(/<a [^>]*href="(mailto:ankit\.purohit2042@gmail\.com\?subject=Resume%20request)"[^>]*>([^<]*(?:<span[^>]*>[^<]*<\/span>)?[^<]*)<\/a>/g)];
+  assert.strictEqual(mail.length, 3, 'nav, hero and contact must each have a Request resume link');
+  mail.forEach((m) => assert.ok(/Request resume/.test(m[2]), m[2]));
+  ['Download resume', 'View resume', 'Open resume'].forEach((t) => assert.ok(!staticText.includes(t), 'stale CTA text: ' + t));
+});
+check('availability: serving notice, joining January 2027; employment dates unchanged; no exact last working day', () => {
+  assert.ok(html.includes('<span class="status">● SERVING NOTICE · JAN 2027</span>'));
+  assert.ok(!/AVAILABLE TO DISCUSS/.test(html));
+  assert.ok(html.includes('<div class="profile-row"><span>Availability</span><span>Serving notice period; expected to join from January 2027.</span></div>'));
+  assert.ok(html.includes('<div class="dates">Jan 2025 – Present</div>'), 'current role must still read Jan 2025 – Present');
+  assert.ok(!/Jan 2025 – Dec 2026/.test(html));
+  assert.ok(!/\b\d{1,2}(st|nd|rd|th)?\s+(of\s+)?Dec(ember)?\.?,?\s+2026|Dec(ember)?\.?\s+\d{1,2}(st|nd|rd|th)?,?\s+2026|2026-12-\d\d/i.test(staticText), 'an exact last working day must not appear');
+  assert.ok(!/last working day|LWD/i.test(staticText), 'the page only states expected joining');
 });
 
 // ---------- D. documentation, chatbot and resume-source consistency ----------

@@ -4,7 +4,7 @@ Personal portfolio site for Ankit Purohit (backend software engineer), published
 
 > **Status:** the site is a static page, readable without JavaScript. The chatbot is **detached**: `index.html` does not load anything from `chatbot/`, so no chat widget appears and nothing is sent to any server. The chatbot code, the Cloudflare Worker and the Apps Script backend are implemented and tested locally, but not integrated; per [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) the Worker has **not** been deployed and no AI provider is enabled. Check your own accounts before assuming otherwise.
 >
-> The published resume is **pending approval**: see [docs/resume/RESUME_DRAFT.md](docs/resume/RESUME_DRAFT.md). Until it is approved, `Ankit_Purohit_Resume.pdf` is still the earlier file and does not match the current page; `scripts/build-resume.mjs` refuses to publish a new one while the draft is unapproved.
+> The published resume is **pending approval**: see [docs/resume/RESUME_DRAFT.md](docs/resume/RESUME_DRAFT.md). Until it is approved, the page does not link any PDF: every resume button is a "Request resume" email link. `Ankit_Purohit_Resume.pdf` is still the earlier file in the repository, is not linked, and does not match the current page; `scripts/build-resume.mjs` refuses to publish a new one while the draft is unapproved.
 
 ## Architecture
 
