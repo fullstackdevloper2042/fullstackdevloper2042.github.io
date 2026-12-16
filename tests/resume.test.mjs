@@ -1,14 +1,13 @@
 // Run: node tests/resume.test.mjs
 // Resume draft integrity, PDF text extraction, and page/resume parity. No network, no files written.
-// While docs/resume/resume.draft.json is a DRAFT, NO resume PDF may exist in the repository (it would be published by GitHub Pages).
-// Once the draft is APPROVED, the published PDF (Ankit_Purohit_Resume.pdf) must exist and is checked against the resume and the page.
+// docs/resume/resume.draft.json stays a DRAFT. The published PDF (Ankit_Purohit_Resume.pdf) is an externally approved file, pinned by SHA-256.
 import assert from 'node:assert';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import os from 'node:os';
 import { spawnSync } from 'node:child_process';
-import { loadResume, renderMarkdown, buildPdf, isApproved, MD_PATH, PUBLISHED_PDF } from '../scripts/build-resume.mjs';
+import { loadResume, renderMarkdown, buildPdf, isApproved, checkPublication, sha256File, MD_PATH, PUBLISHED_PDF } from '../scripts/build-resume.mjs';
 import { pdfText, pdfLines, normalize, controlChars, pdfInfo } from './pdf-text.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -119,36 +118,54 @@ t('resume and page agree on the experience claim and the Node.js distinction', (
   assert.ok(/not represented as professional Node\.js employment/.test(pageText), 'the page must state the Node.js distinction too');
 });
 
-// ---------- the published PDF ----------
+// ---------- the published PDF (externally approved file; the canonical draft stays DRAFT) ----------
 const published = path.join(root, PUBLISHED_PDF);
-t('the page does not link the unapproved resume PDF (resume CTAs are email requests)', () => { assert.ok(!/\.pdf/i.test(html.replace(/<script[\s\S]*?<\/script>/g, ''))); assert.ok((html.match(/subject=Resume%20request/g) || []).length === 3); });
 const findPdfs = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (['node_modules', '.git'].includes(e.name) ? [] : e.isDirectory() ? findPdfs(path.join(dir, e.name)) : /\.pdf$/i.test(e.name) ? [path.relative(root, path.join(dir, e.name))] : []));
-if (isApproved(d)) {
-  t('APPROVED: the published PDF exists', () => { assert.ok(fs.existsSync(published), PUBLISHED_PDF + ' must be published once the resume is approved'); });
-  const pub = fs.existsSync(published) ? fs.readFileSync(published) : null, ptext = pub ? normalize(pdfText(pub)) : '';
-  t('APPROVED: published PDF text matches the approved resume and has no excluded claims or control characters', () => {
-    assert.ok(pub, 'published PDF missing');
-    assert.deepStrictEqual(controlChars(pdfText(pub)), []); FORBIDDEN.forEach((f) => assert.ok(!ptext.includes(f), f));
-    allStrings(d).filter((s) => s.length > 3).forEach((s) => assert.ok(ptext.includes(normalize(s)), 'missing from published PDF: ' + s.slice(0, 60)));
-    const info = pdfInfo(pub); assert.ok(info.lang && info.title && info.author && !/anonymous/.test(info.title + info.author));
-  });
-} else {
-  t('DRAFT: no resume PDF is published (none in the repository, and the site URL has no file behind it)', () => {
-    assert.ok(!fs.existsSync(published), PUBLISHED_PDF + ' must not exist while the resume is a draft');
-    assert.deepStrictEqual(findPdfs(root), [], 'unexpected PDF files in the repository');
-    assert.strictEqual(d.publishedResume && d.publishedResume.status, 'NONE', 'resume.draft.json must record that no PDF is published');
-    assert.ok(fs.readFileSync(MD_PATH, 'utf8').includes('Published resume PDF: NONE'));
-  });
-  t('DRAFT: the README states that no final resume PDF is published', () => { assert.ok(/No final resume PDF is currently published/.test(fs.readFileSync(path.join(root, 'README.md'), 'utf8'))); });
-  t('DRAFT: the approval gate still refuses to write the published PDF', () => {
-    assert.ok(!isApproved(d) && d.approvedBy === null && d.approvedOn === null);
-    const r = spawnSync(process.execPath, [path.join(root, 'scripts/build-resume.mjs'), '--pdf', path.join(os.tmpdir(), PUBLISHED_PDF)], { encoding: 'utf8' });
-    assert.notStrictEqual(r.status, 0); assert.ok(/not approved/.test(r.stderr)); assert.ok(!fs.existsSync(path.join(os.tmpdir(), PUBLISHED_PDF)), 'gate wrote a file');
-  });
-  pending++;
-  console.log('PENDING  published-PDF content checks are not enforced: resume status is ' + d.status + ' and no PDF is published (approval required).');
-  console.log('         To publish after approval: node scripts/build-resume.mjs --pdf ' + PUBLISHED_PDF + ', then switch the Request resume links back to the PDF.');
-}
+const pr = d.publishedResume;
+t('publication approval is recorded: exact file, source filename, SHA-256, approver and date', () => {
+  assert.strictEqual(pr.status, 'EXTERNAL_PDF_APPROVED'); assert.strictEqual(pr.file, PUBLISHED_PDF);
+  assert.strictEqual(pr.sourceFilename, 'Ankit_Purohit_Senior_Backend_Engineer_Resume.pdf');
+  assert.strictEqual(pr.approvedBy, 'Ankit Purohit'); assert.strictEqual(pr.approvedOn, '2026-12-16');
+  assert.ok(/^[0-9a-f]{64}$/.test(pr.sha256)); assert.ok(/NOT approval of the canonical draft/.test(pr.scope));
+});
+t('the published PDF exists, matches the approved SHA-256, and is a one-page PDF', () => {
+  assert.ok(fs.existsSync(published), PUBLISHED_PDF + ' must exist'); assert.strictEqual(sha256File(published), pr.sha256);
+  const b = fs.readFileSync(published), s = b.toString('latin1');
+  assert.ok(s.startsWith('%PDF-') && s.trimEnd().endsWith('%%EOF')); assert.strictEqual(pdfInfo(b).pages, 1, 'one page'); assert.ok(b.length < 500000);
+  assert.deepStrictEqual(findPdfs(root), [PUBLISHED_PDF], 'the published PDF must be the only PDF in the repository');
+});
+t('the approval does NOT approve the canonical draft: status DRAFT, no approver, A1-A12 and A14 unresolved, A13 absent', () => {
+  assert.strictEqual(d.status, 'DRAFT'); assert.strictEqual(d.approvedBy, null); assert.strictEqual(d.approvedOn, null); assert.ok(!isApproved(d));
+  const ids = d.approvalItems.map((x) => x.id); [...Array(12)].map((_, i) => 'A' + (i + 1)).filter((x) => x !== 'A13').forEach((x) => assert.ok(ids.includes(x), x + ' must stay unresolved')); assert.ok(ids.includes('A14')); assert.ok(!ids.includes('A13'));
+  assert.ok(/Published resume PDF: EXTERNAL_PDF_APPROVED/.test(fs.readFileSync(MD_PATH, 'utf8')) && fs.readFileSync(MD_PATH, 'utf8').includes(pr.sha256));
+});
+t('the publication gate rejects a modified or missing PDF and an unrecorded approval', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pubgate-'));
+  try {
+    assert.ok(!checkPublication(d, tmp).ok && /missing/.test(checkPublication(d, tmp).reason), 'missing file must fail');
+    fs.copyFileSync(published, path.join(tmp, PUBLISHED_PDF)); assert.ok(checkPublication(d, tmp).ok, 'exact copy passes');
+    fs.appendFileSync(path.join(tmp, PUBLISHED_PDF), '\n% tampered'); const r = checkPublication(d, tmp); assert.ok(!r.ok && /checksum/.test(r.reason), 'modified file must fail');
+    const none = { ...d, publishedResume: { status: 'NONE' } }; assert.ok(!checkPublication(none, tmp).ok, 'a PDF with no recorded approval must fail');
+    assert.ok(!checkPublication({ ...d, publishedResume: { ...pr, sha256: 'x' } }, tmp).ok && !checkPublication({ ...d, publishedResume: { ...pr, approvedBy: null } }, tmp).ok);
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+});
+t('the CLI gate passes for the repository and the generator refuses to overwrite the approved PDF', () => {
+  const c = spawnSync(process.execPath, [path.join(root, 'scripts/build-resume.mjs'), '--check'], { encoding: 'utf8' }); assert.strictEqual(c.status, 0, c.stderr); assert.ok(/matches the approved SHA-256/.test(c.stdout));
+  const r = spawnSync(process.execPath, [path.join(root, 'scripts/build-resume.mjs'), '--pdf', path.join(os.tmpdir(), PUBLISHED_PDF)], { encoding: 'utf8' });
+  assert.notStrictEqual(r.status, 0); assert.ok(/externally approved/.test(r.stderr)); assert.ok(sha256File(published) === pr.sha256);
+});
+t('the page links the published PDF exactly three times, with no email-request CTA', () => {
+  const body = html.replace(/<script[\s\S]*?<\/script>/g, ''); assert.strictEqual((body.match(/href="\/Ankit_Purohit_Resume\.pdf" download/g) || []).length, 3); assert.ok(!/Resume%20request/.test(body));
+});
+t('the README documents the external-PDF approval mechanism and the checksum', () => {
+  const r = fs.readFileSync(path.join(root, 'README.md'), 'utf8'); assert.ok(/externally approved/i.test(r) && r.includes(pr.sha256) && /SHA-256/.test(r) && /does \*\*not\*\* approve the canonical draft/.test(r));
+  assert.ok(!/No final resume PDF is currently published/.test(r));
+});
+t('the published PDF omits the held and excluded claims it was not approved for (checked on the draft sources)', () => {
+  const js = JSON.stringify(d.experience) + JSON.stringify(d.projects) + JSON.stringify(d.skills); ['Socket.IO', 'BullMQ', 'fashion', 'Meilisearch', '40M'].forEach((f) => assert.ok(!js.toLowerCase().includes(f.toLowerCase()), f));
+});
+pending++;
+console.log('PENDING  canonical-draft approval (A1-A12, A14) is still open; only the exact PDF above is approved for publication.');
 
 console.log(pass + ' passed, ' + fail + ' failed' + (pending ? ', ' + pending + ' pending (resume not approved)' : ''));
 process.exit(fail ? 1 : 0);

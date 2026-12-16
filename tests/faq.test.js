@@ -93,16 +93,15 @@ check('HTML in input never appears in answers', () => {
   assert.ok(r.text.indexOf('<img') === -1);
 });
 check('all link hrefs use allowed schemes', () => {
-  const ok = /^(https:\/\/|mailto:|tel:|#)/;
+  const ok = /^(https:\/\/|mailto:|tel:|#|Ankit_Purohit_Resume\.pdf$)/;
   const all = kb.contact.concat(...kb.entries.map(e => Array.isArray(e.links) ? e.links : []));
   all.forEach(l => assert.ok(ok.test(l.href), l.href));
 });
-check('KB availability states the notice period, and the resume entry is an email request (no stale PDF)', () => {
+check('KB availability states the notice period, and the resume entry links the published PDF', () => {
   const by = Object.fromEntries(kb.entries.map(e => [e.id, e]));
   assert.ok(/serving a notice period/.test(by.availability.answer) && /January 2027/.test(by.availability.answer));
   assert.ok(!/last working day/i.test(JSON.stringify(kb)));
-  assert.ok(/on request/.test(by.resume.answer) && by.resume.links.every(l => /^mailto:/.test(l.href)));
-  assert.ok(!JSON.stringify(kb).includes('Ankit_Purohit_Resume.pdf'));
+  assert.ok(/download/.test(by.resume.answer) && by.resume.links.every(l => l.href === 'Ankit_Purohit_Resume.pdf'));
 });
 check('entry ids are unique and every entry has an answer', () => {
   const ids = kb.entries.map(e => e.id);
@@ -124,7 +123,7 @@ const facts = ['ankit.purohit2042@gmail.com', '+91 95227 49437', 'linkedin.com/i
   'Aug 2021 – Mar 2024', 'Aug 2019 – Aug 2021', 'Malwa Institute of Technology, Indore', '2014 – 2018', '6+ years', 'approximately 10 developers', 'Ahmedabad',
   'Indianic InfoTech Ltd', 'Silvergrey Technologies', 'Vkaps IT Solution', 'Backend Engineer and Laravel-focused opportunities', 'Senior Backend Engineer',
   'not represented as professional Node.js employment', 'client confidential', 'not all of it was my work',
-  'Serving notice period; expected to join from January 2027.', 'Request resume'];
+  'Serving notice period; expected to join from January 2027.', 'Download Resume'];
 facts.forEach(f => check('portfolio contains "' + f + '"', () => assert.ok(html.indexOf(f) !== -1)));
 check('KB quotes each fact it relies on', () => {
   const s = JSON.stringify(kb);

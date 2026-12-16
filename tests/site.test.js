@@ -171,13 +171,14 @@ check('favicon asset exists and is a valid SVG', () => {
 check('every local file the page references exists', () => {
   [...noScript.matchAll(/(?:href|src)="([^"#:]+)"/g)].map((m) => m[1]).filter((u) => !/^(https?|mailto|tel):/.test(u)).forEach((u) => assert.ok(fs.existsSync(path.join(root, u)), 'missing file: ' + u));
 });
-check('the unapproved resume PDF is not linked: every resume CTA is an email request', () => {
-  assert.ok(!/\.pdf/i.test(noScript), 'the page must not reference any PDF while the resume is a draft');
-  assert.ok(!/\bdownload=/.test(noScript), 'no download links');
-  const mail = [...noScript.matchAll(/<a [^>]*href="(mailto:ankit\.purohit2042@gmail\.com\?subject=Resume%20request)"[^>]*>([^<]*(?:<span[^>]*>[^<]*<\/span>)?[^<]*)<\/a>/g)];
-  assert.strictEqual(mail.length, 3, 'nav, hero and contact must each have a Request resume link');
-  mail.forEach((m) => assert.ok(/Request resume/.test(m[2]), m[2]));
+check('resume CTAs: all three (nav, hero, contact) are "Download Resume" direct download links to the published PDF; no email request or stale CTA', () => {
+  const links = [...noScript.matchAll(/<a [^>]*href="\/Ankit_Purohit_Resume\.pdf"[^>]*>([^<]*(?:<span[^>]*>[^<]*<\/span>)?[^<]*)<\/a>/g)];
+  assert.strictEqual(links.length, 3, 'nav, hero and contact must each have a Download Resume link');
+  links.forEach((m) => { assert.ok(/\sdownload(\s|>|=)/.test(m[0]), 'missing download attribute: ' + m[0]); assert.ok(/^\s*Download Resume/.test(m[1]), 'label: ' + m[1]); });
+  assert.strictEqual((noScript.match(/Ankit_Purohit_Resume\.pdf/g) || []).length, 3, 'the PDF is referenced exactly three times');
+  assert.ok(!/Resume%20request/.test(noScript) && !staticText.includes('Request resume'), 'no leftover Request resume CTA');
   ['Download resume', 'View resume', 'Open resume'].forEach((t) => assert.ok(!staticText.includes(t), 'stale CTA text: ' + t));
+  assert.ok(fs.existsSync(path.join(root, 'Ankit_Purohit_Resume.pdf')), 'the linked PDF must exist in the repository root');
 });
 check('availability: serving notice, joining January 2027; employment dates unchanged; no exact last working day', () => {
   assert.ok(html.includes('<span class="status">● SERVING NOTICE · JAN 2027</span>'));

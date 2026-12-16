@@ -4,7 +4,9 @@ Personal portfolio site for Ankit Purohit (backend software engineer), published
 
 > **Status:** the site is a static page, readable without JavaScript. The chatbot is **detached**: `index.html` does not load anything from `chatbot/`, so no chat widget appears and nothing is sent to any server. The chatbot code, the Cloudflare Worker and the Apps Script backend are implemented and tested locally, but not integrated; per [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) the Worker has **not** been deployed and no AI provider is enabled. Check your own accounts before assuming otherwise.
 >
-> The published resume is **pending approval**: see [docs/resume/RESUME_DRAFT.md](docs/resume/RESUME_DRAFT.md). **No final resume PDF is currently published.** The earlier `Ankit_Purohit_Resume.pdf` was deleted because it contained claims that have since been removed, so that URL now returns 404. Every resume button on the page is a "Request resume" email link. `scripts/build-resume.mjs` refuses to create the published PDF while the draft is unapproved. The old file remains in git history.
+> **Resume:** the site publishes one externally approved PDF, [Ankit_Purohit_Resume.pdf](Ankit_Purohit_Resume.pdf), behind three "Download Resume" buttons. Ankit Purohit approved that exact one-page file (made in LibreOffice, source filename `Ankit_Purohit_Senior_Backend_Engineer_Resume.pdf`) for public publication on 2026-12-16; its SHA-256 is `85a1d0236637b58a9273873eef3b5e24e5f63d8bbfca9750551e84ccba956122`. This does **not** approve the canonical draft: [docs/resume/RESUME_DRAFT.md](docs/resume/RESUME_DRAFT.md) stays `DRAFT` and its approval items A1 to A12 and A14 remain unresolved. Held and excluded claims (performance-improvement line, Python/GenAI skills row, fashion marketplace, Socket.IO, BullMQ, metrics) must not be added.
+>
+> **How the approval is enforced:** `publishedResume` in `docs/resume/resume.draft.json` records the file, source filename, checksum, approver and date. `node scripts/build-resume.mjs --check` and `tests/resume.test.mjs` fail if the PDF is missing or its checksum differs. `scripts/build-resume.mjs --pdf` still refuses to generate a PDF while the draft is unapproved and will not overwrite the approved file. To change the PDF, re-review it and record a new checksum and approval in the same commit.
 
 ## Architecture
 
@@ -23,10 +25,10 @@ Browser (portfolio)
 
 | Path | Contents |
 |---|---|
-| `index.html`, `favicon.svg`, `robots.txt`, `sitemap.xml`, `ankit-profile.webp`, `CNAME` | The published site (no resume PDF is published until the resume is approved) |
+| `index.html`, `favicon.svg`, `robots.txt`, `sitemap.xml`, `ankit-profile.webp`, `CNAME` | The published site and `Ankit_Purohit_Resume.pdf` (the externally approved resume) |
 | `chatbot/` | Detached chatbot: widget (`chatbot.js`, `chatbot.css`), FAQ engine, knowledge base (`kb.json`), public config (`config.js`) |
 | `docs/resume/` | Canonical resume draft (`resume.draft.json`) and its review document (`RESUME_DRAFT.md`) |
-| `scripts/build-resume.mjs` | Builds the review document and the resume PDF from the draft JSON; refuses to publish until approved |
+| `scripts/build-resume.mjs` | Builds the review document and the resume PDF from the draft JSON; refuses to publish until approved; also verifies the approved PDF checksum (`--check`) |
 | `backend/worker/` | Cloudflare Worker source, `wrangler.toml`, `.dev.vars.example` |
 | `backend/apps-script/` | Apps Script sources and manifest |
 | `backend/schema.json` | Sheets data model and retention periods |
