@@ -1,0 +1,83 @@
+# Ankit Purohit: portfolio and "Ask Ankit AI"
+
+Personal portfolio site for Ankit Purohit (backend software engineer), published with GitHub Pages under the custom domain in [CNAME](CNAME), plus an optional chatbot ("Ask Ankit AI").
+
+> **Status:** the site is a static page. The chatbot ships in **local-only mode** (`apiUrl` is empty in [chatbot/config.js](chatbot/config.js)): it answers from a built-in FAQ and sends nothing to any server. The Cloudflare Worker and Apps Script backend are implemented and tested locally; per [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) the Worker has **not** been deployed and no AI provider is enabled. Check your own accounts before assuming otherwise.
+
+## Architecture
+
+```
+Browser (portfolio)
+  -> POST /api/chat          Cloudflare Worker      backend/worker/
+  -> POST <Web App /exec>    Google Apps Script     backend/apps-script/
+  -> private Google Sheet    (data model: backend/schema.json)
+```
+
+- **Frontend:** a single static `index.html` (inline CSS/JS, no build step) plus the `chatbot/` widget in vanilla JS.
+- **Gateway (Worker):** origin allow-list, JSON-only, 4 KB body limit, input validation, best-effort rate limits, adds the shared secret server-side.
+- **Backend (Apps Script):** authenticates the Worker, stores conversations in Google Sheets, retention job, optional AI providers (Gemini, OpenAI, Claude adapters are inert placeholders; AI is off by default).
+
+## Repository structure
+
+| Path | Contents |
+|---|---|
+| `index.html`, `ankit-profile.webp`, `Ankit_Purohit_Resume.pdf`, `CNAME` | The published site |
+| `chatbot/` | Widget (`chatbot.js`, `chatbot.css`), FAQ engine, knowledge base (`kb.json`), public config (`config.js`) |
+| `backend/worker/` | Cloudflare Worker source, `wrangler.toml`, `.dev.vars.example` |
+| `backend/apps-script/` | Apps Script sources and manifest |
+| `backend/schema.json` | Sheets data model and retention periods |
+| `docs/` | [SETUP](docs/SETUP.md), [BACKEND](docs/BACKEND.md), [WORKER](docs/WORKER.md), [DEPLOYMENT](docs/DEPLOYMENT.md) |
+| `tests/` | Dependency-free Node tests and mocks |
+| `.github/workflows/ci.yml` | CI: runs the four tests |
+
+## Local setup
+
+Requirements: Node.js 22 or newer for the tests. The site itself needs no install or build.
+
+- **View the site:** serve the repository root with any static server, e.g. `python3 -m http.server 8766`, and open `http://localhost:8766`.
+- **Run the Worker locally (optional):**
+  ```
+  cd backend/worker
+  cp .dev.vars.example .dev.vars    # then edit .dev.vars; it is git-ignored
+  npm install
+  npx wrangler dev --local
+  ```
+  Details and the safe local-testing procedure are in [docs/WORKER.md](docs/WORKER.md) and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Do not commit a changed `apiUrl`.
+
+## Tests
+
+No dependencies are required. Run each from the repository root:
+
+```
+node tests/faq.test.js            # FAQ engine and index.html checks
+node tests/backend.test.js        # Apps Script code on a mock of Sheets/Lock/Cache
+node tests/worker.test.mjs        # Worker gateway with a stubbed upstream
+node tests/integration.test.mjs   # Worker in front of the real Apps Script code (mocked Google services)
+```
+
+The tests use mocks only and make no network calls. Each exits non-zero on failure. They also run in GitHub Actions on every push and pull request.
+
+## Chatbot configuration
+
+[chatbot/config.js](chatbot/config.js) is public and must never contain secrets.
+
+- `apiUrl`: Worker endpoint. **Empty = local-only mode** (default).
+- Timeouts and cooldown: `requestTimeoutMs`, `historyTimeoutMs`, `offlineCooldownMs`; `retentionDays` is shown in the privacy notice.
+
+Server mode is opt-in per visitor: nothing is sent or stored until they accept the privacy notice. See [docs/WORKER.md](docs/WORKER.md) section 3.
+
+## Security notes
+
+- This repository is public and GitHub Pages publishes everything in it, including `backend/` and `tests/`. **Never commit secrets.**
+- Secrets live only in Cloudflare Worker secrets (`APPS_SCRIPT_URL`, `WORKER_SHARED_SECRET`) and Apps Script Script Properties (`SPREADSHEET_ID`, `WORKER_SHARED_SECRET`, optional provider keys).
+- `backend/worker/.dev.vars` is git-ignored. `.dev.vars.example` is tracked and contains placeholders only.
+- Origin checks are hygiene, not authentication; the shared secret, validation and rate limits are the real controls. The Apps Script `/exec` URL is publicly reachable, so keep it private. See [docs/BACKEND.md](docs/BACKEND.md) section 4 and [docs/WORKER.md](docs/WORKER.md) section 6 for known limits.
+
+## Deployment documentation
+
+- [docs/SETUP.md](docs/SETUP.md): Google Sheet data model and manual setup
+- [docs/BACKEND.md](docs/BACKEND.md): Apps Script setup and API contract
+- [docs/WORKER.md](docs/WORKER.md): Worker behaviour and browser integration
+- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): Cloudflare deployment checklist, costs, rollback
+
+The site itself is published by GitHub Pages from the repository; this repository contains no Pages workflow, so confirm the source branch in the repository's Pages settings.

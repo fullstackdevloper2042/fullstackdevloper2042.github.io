@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: FAQ engine
+        run: node tests/faq.test.js
+      - name: Apps Script backend (mock Sheets)
+        run: node tests/backend.test.js
+      - name: Worker gateway (stubbed upstream)
+        run: node tests/worker.test.mjs
+      - name: Worker + Apps Script integration
+        run: node tests/integration.test.mjs

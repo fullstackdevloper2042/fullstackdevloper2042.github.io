@@ -1,0 +1,19 @@
+# Template for local Worker development. Placeholders only: never put real values in this file.
+#   cp .dev.vars.example .dev.vars     (.dev.vars is git-ignored)
+#   npx wrangler dev --local
+# Production secrets are set with `wrangler secret put <NAME>`, never in a file.
+
+# Apps Script Web App /exec URL (use a local mock or your own deployment URL in .dev.vars)
+APPS_SCRIPT_URL=https://script.google.com/macros/s/REPLACE_ME/exec
+
+# Must equal the WORKER_SHARED_SECRET Script Property in Apps Script. At least 32 characters.
+WORKER_SHARED_SECRET=REPLACE_ME_WITH_A_RANDOM_VALUE_OF_AT_LEAST_32_CHARACTERS
+
+# Optional overrides (uncomment in .dev.vars only when needed):
+# Extra allowed origin for a local site server, comma separated with the production origin.
+# ALLOWED_ORIGINS=https://ankit-purohit.in,http://localhost:8766
+# Upstream host allow-list and timeout (defaults: script.google.com, script.googleusercontent.com, 12000 ms).
+# UPSTREAM_HOST_ALLOWLIST=script.google.com,script.googleusercontent.com
+# UPSTREAM_TIMEOUT_MS=12000
+# Local mock testing only. Never enable in production.
+# ALLOW_INSECURE_UPSTREAM=true
