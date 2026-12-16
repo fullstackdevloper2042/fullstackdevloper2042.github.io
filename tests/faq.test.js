@@ -122,7 +122,7 @@ check('every in-page link in the KB points at an element that exists on the port
 // Facts quoted in the KB must exist on the portfolio page.
 const facts = ['ankit.purohit2042@gmail.com', '+91 95227 49437', 'linkedin.com/in/ankitpurohit2042', 'Jan 2025 – Present', 'Mar 2024 – Dec 2024',
   'Aug 2021 – Mar 2024', 'Aug 2019 – Aug 2021', 'Malwa Institute of Technology, Indore', '2014 – 2018', '6+ years', 'approximately 10 developers', 'Ahmedabad',
-  'IndiaNIC Infotech Ltd', 'Silvergrey Technologies', 'Vkaps IT Solution', 'Backend Engineer and Laravel-focused opportunities', 'Senior Backend Engineer',
+  'Indianic InfoTech Ltd', 'Silvergrey Technologies', 'Vkaps IT Solution', 'Backend Engineer and Laravel-focused opportunities', 'Senior Backend Engineer',
   'not represented as professional Node.js employment', 'client confidential', 'not all of it was my work',
   'Serving notice period; expected to join from January 2027.', 'Request resume'];
 facts.forEach(f => check('portfolio contains "' + f + '"', () => assert.ok(html.indexOf(f) !== -1)));

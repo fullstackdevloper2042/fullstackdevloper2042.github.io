@@ -17,7 +17,7 @@ Ahmedabad, India | +91 95227 49437 | ankit.purohit2042@gmail.com | linkedin.com/
 Serving notice period; expected to join from January 2027.
 
 - Status: Serving notice period (resignation submitted)
-- Current employer and designation: IndiaNIC Infotech Ltd, Laravel Developer, Jan 2025 – Present
+- Current employer and designation: Indianic InfoTech Ltd, Laravel Developer, Jan 2025 – Present
 - Expected last working day: End of December 2026
 - Expected joining: January 2027, subject to formal release
 - Note: Stated by Ankit on 2026-12-16. No exact last working day is recorded anywhere. Employment dates stay "Jan 2025 – Present" until the release is formalised.
@@ -38,7 +38,7 @@ Backend engineer with 6+ years of professional experience building production we
 
 ### Professional experience
 
-**IndiaNIC Infotech Ltd | Laravel Developer | Jan 2025 – Present**
+**Indianic InfoTech Ltd | Laravel Developer | Jan 2025 – Present**
 
 - Develop backend systems and REST APIs for production web applications using PHP and Laravel.
 - Design reusable backend modules, database workflows and admin-panel features.
@@ -50,7 +50,7 @@ Backend engineer with 6+ years of professional experience building production we
 - Worked on admin features, database operations and API integrations.
 - Contributed to backend and query-level performance improvements.
 
-**IndiaNIC Infotech Ltd | Laravel Developer | Aug 2021 – Mar 2024**
+**Indianic InfoTech Ltd | Laravel Developer | Aug 2021 – Mar 2024**
 
 - Developed and maintained REST APIs, reusable Laravel modules and database-driven features.
 - Worked on API integrations, debugging, database operations and production issue resolution.
@@ -81,12 +81,18 @@ Backend engineer with 6+ years of professional experience building production we
 
 Bachelor of Engineering (BE) | Malwa Institute of Technology, Indore | 2014 – 2018
 
+## Confirmed facts
+
+| ID | Fact | Confirmed by | Date | Note |
+|---|---|---|---|---|
+| C1 | Legal employer name: "Indianic InfoTech Ltd" | Ankit Purohit | 2026-12-16 | Replaces the Ready Kit spelling "IndiaNIC Infotech Ltd" (historical, incorrect). Formerly approval item A13. |
+
 ## Facts requiring approval
 
 | ID | Fact | Basis | Question for Ankit |
 |---|---|---|---|
 | A1 | "6+ years" of backend experience | Kept as instructed. The listed stints total 87 months (7 years 3 months); the calendar span from Aug 2019 is 88 months. | Keep "6+ years" or update to "7+ years"? Confirm there are no unlisted gaps. |
-| A2 | Four employment entries: titles, employers, month-level dates (IndiaNIC is two separate stints) | Same on the previous site, in the chatbot knowledge base and in both old PDFs. The same-month hand-offs (Aug 2021, Mar 2024) are not resolved by any source. | Confirm exact titles and dates against offer / relieving letters. Are you still at IndiaNIC? |
+| A2 | Four employment entries: titles, employers, month-level dates (Indianic InfoTech Ltd is two separate stints) | Same on the previous site, in the chatbot knowledge base and in both old PDFs. The same-month hand-offs (Aug 2021, Mar 2024) are not resolved by any source. | Confirm exact job titles and month-level dates against offer / relieving letters. (The employer spelling is already confirmed; see confirmedFacts.) |
 | A3 | Pharmaceutical project: cross-functional team of approximately 10 developers | Site and both old PDFs; no other evidence. | Confirm the team size and that it may be stated. |
 | A4 | Wedding marketplace: "Worked on the Laravel backend of a multi-module platform", label "Professional · client confidential" | Site and chatbot knowledge base only. The more detailed earlier text (Support Ticket module, dates, SonarQube work) is no longer on the page. | Is the statement accurate and within your NDA? Which employer was this for? Do you want any of the earlier detail restored? |
 | A5 | "Wider platform" stack on the wedding project (Laravel 10, Vue 3, PrimeVue, Sanctum, Passport, Stripe, Twilio, Google/Apple sign-in, AWS S3, DomPDF, Docker), published as the team's codebase and "not all of it was my work" | Earlier site only. The Ready Kit presented the same items as personal skills; that was not carried over. | Is the list accurate and safe to publish? Which of these did you personally use? |
@@ -97,7 +103,6 @@ Bachelor of Engineering (BE) | Malwa Institute of Technology, Indore | 2014 – 
 | A10 | Skills present only in the old PDFs: API security, Agile/Scrum, caching strategies, database design, SQL queries, code quality, queue systems | Not included in this draft. | Approve any you can support, and say where each was used. |
 | A11 | Public contact details (email, phone, LinkedIn, GitHub profile) and the website ankit-purohit.in | Already public on the site. The GitHub profile URL was added by the Ready Kit. | Confirm they should appear on the PDF, that the GitHub profile is yours and should be linked, and that the domain serves this site over HTTPS. |
 | A12 | Headline "Backend Engineer" | Employment titles are "Laravel Developer" / "PHP / Laravel Developer"; the old embedded PDF used "Senior Laravel / Backend Developer". The page lists "Senior Backend Engineer · Laravel Engineer" only as target roles. | Confirm the headline and the target-role wording. |
-| A13 | Employer name spelling: "IndiaNIC Infotech Ltd" | The Ready Kit page and PDF use this spelling; the previous site, chatbot knowledge base and both old PDFs wrote "Indianic InfoTech Ltd". No source states which is on your offer letter. | What is the exact legal name of the employer, as on your offer or relieving letter? |
 | A14 | Availability: "Serving notice period; expected to join from January 2027." (resignation submitted; expected last working day End of December 2026; joining January 2027, subject to formal release) | Stated by Ankit in the update request of 2026-12-16. No document in the repository (for example a resignation acknowledgement or release letter) supports it. | Do you want your notice status public on the site and PDF? Update the wording, and the employment end date, only once the last working day and joining date are formally confirmed. |
 
 ## Claims excluded from this draft
@@ -122,7 +127,7 @@ Bachelor of Engineering (BE) | Malwa Institute of Technology, Indore | 2014 – 
 | H3 | Stripe, Twilio, AWS S3, DomPDF, PrimeVue and Google / Apple sign-in presented as personal skills or "hands-on technology exposure" | Ready Kit page and PDF | The earlier site labelled these as the whole team's codebase, "not all by me". Restored to that wording. |
 | H4 | Project "End-to-end backend system, designed and tuned" (professional) | Previous site, chatbot knowledge base, old PDFs; not in the Ready Kit page | Not on the new page, and it has no employer or dates. Kept here rather than deleted; reinstate it if you want it. |
 | H5 | Footer text "Built around verified experience and project-based evidence." | Ready Kit page | Cannot be true while this resume is an unapproved draft. Replaced with a neutral sentence. |
-| H6 | The Ready Kit resume PDF (Ankit_Purohit_Resume.pdf inside the kit) | Ready Kit package (Ankit_Purohit_Portfolio_Ready_Kit.zip); not copied into the repository | The resume is DRAFT, so it was not published. It also contains H1 to H3, spells the employer "IndiaNIC", has no language tag and 10 control characters in its text layer. |
+| H6 | The Ready Kit resume PDF (Ankit_Purohit_Resume.pdf inside the kit) | Ready Kit package (Ankit_Purohit_Portfolio_Ready_Kit.zip); not copied into the repository | The resume is DRAFT, so it was not published. It also contains H1 to H3, spelled the employer "IndiaNIC" (historical, incorrect; the confirmed spelling is "Indianic InfoTech Ltd"), has no language tag and 10 control characters in its text layer. |
 
 ## Skills deferred (not on the new page)
 
@@ -136,7 +141,7 @@ Queues & background jobs, Zapier custom apps, Nginx / Apache, Postman, Docker Co
 - **Independent projects:** The embedded PDF listed three projects the site never showed (40M-record search, DataTables admin, Zapier automation). The standalone PDF listed only the support desk.
 - **Metadata:** The standalone PDF has no title or author ("(anonymous)"). Neither old PDF declares a language.
 - **Bullet glyph:** Both old PDFs write bullets as the DEL control code (octal 177), which some text extractors return as a control character.
-- **Ready Kit versus repository sources:** The kit adds a project (fashion marketplace), two tools (Socket.IO, BullMQ), a different employer spelling (IndiaNIC) and presents team-stack items as personal skills. None of this appears in any existing source; see held claims H1 to H3.
+- **Ready Kit versus repository sources:** The kit adds a project (fashion marketplace), two tools (Socket.IO, BullMQ), a different employer spelling (historical: "IndiaNIC Infotech Ltd", since corrected to the confirmed "Indianic InfoTech Ltd") and presents team-stack items as personal skills. None of this appears in any existing source; see held claims H1 to H3.
 
 ## Publishing after approval
 

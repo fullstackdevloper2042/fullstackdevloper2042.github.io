@@ -20,7 +20,7 @@
     "summary": "Serving notice period; expected to join from January 2027.",
     "status": "Serving notice period",
     "resignation": "Submitted",
-    "currentEmployer": "IndiaNIC Infotech Ltd",
+    "currentEmployer": "Indianic InfoTech Ltd",
     "currentDesignation": "Laravel Developer",
     "employmentDates": "Jan 2025 – Present",
     "expectedLastWorkingDay": "End of December 2026",
@@ -37,7 +37,7 @@
     { "group": "Currently exploring (self-study, not professional experience)", "items": ["Python", "Generative AI", "LLMs", "RAG", "Agentic AI"] }
   ],
   "experience": [
-    { "company": "IndiaNIC Infotech Ltd", "title": "Laravel Developer", "dates": "Jan 2025 – Present", "bullets": [
+    { "company": "Indianic InfoTech Ltd", "title": "Laravel Developer", "dates": "Jan 2025 – Present", "bullets": [
       "Develop backend systems and REST APIs for production web applications using PHP and Laravel.",
       "Design reusable backend modules, database workflows and admin-panel features.",
       "Integrate third-party APIs and services; collaborate on implementation, debugging and delivery."
@@ -47,7 +47,7 @@
       "Worked on admin features, database operations and API integrations.",
       "Contributed to backend and query-level performance improvements."
     ] },
-    { "company": "IndiaNIC Infotech Ltd", "title": "Laravel Developer", "dates": "Aug 2021 – Mar 2024", "bullets": [
+    { "company": "Indianic InfoTech Ltd", "title": "Laravel Developer", "dates": "Aug 2021 – Mar 2024", "bullets": [
       "Developed and maintained REST APIs, reusable Laravel modules and database-driven features.",
       "Worked on API integrations, debugging, database operations and production issue resolution."
     ] },
@@ -71,9 +71,12 @@
     ] }
   ],
   "education": { "degree": "Bachelor of Engineering (BE)", "institution": "Malwa Institute of Technology, Indore", "years": "2014 – 2018" },
+  "confirmedFacts": [
+    { "id": "C1", "fact": "Legal employer name: \"Indianic InfoTech Ltd\"", "confirmedBy": "Ankit Purohit", "confirmedOn": "2026-12-16", "note": "Replaces the Ready Kit spelling \"IndiaNIC Infotech Ltd\" (historical, incorrect). Formerly approval item A13." }
+  ],
   "approvalItems": [
     { "id": "A1", "fact": "\"6+ years\" of backend experience", "basis": "Kept as instructed. The listed stints total 87 months (7 years 3 months); the calendar span from Aug 2019 is 88 months.", "question": "Keep \"6+ years\" or update to \"7+ years\"? Confirm there are no unlisted gaps." },
-    { "id": "A2", "fact": "Four employment entries: titles, employers, month-level dates (IndiaNIC is two separate stints)", "basis": "Same on the previous site, in the chatbot knowledge base and in both old PDFs. The same-month hand-offs (Aug 2021, Mar 2024) are not resolved by any source.", "question": "Confirm exact titles and dates against offer / relieving letters. Are you still at IndiaNIC?" },
+    { "id": "A2", "fact": "Four employment entries: titles, employers, month-level dates (Indianic InfoTech Ltd is two separate stints)", "basis": "Same on the previous site, in the chatbot knowledge base and in both old PDFs. The same-month hand-offs (Aug 2021, Mar 2024) are not resolved by any source.", "question": "Confirm exact job titles and month-level dates against offer / relieving letters. (The employer spelling is already confirmed; see confirmedFacts.)" },
     { "id": "A3", "fact": "Pharmaceutical project: cross-functional team of approximately 10 developers", "basis": "Site and both old PDFs; no other evidence.", "question": "Confirm the team size and that it may be stated." },
     { "id": "A4", "fact": "Wedding marketplace: \"Worked on the Laravel backend of a multi-module platform\", label \"Professional · client confidential\"", "basis": "Site and chatbot knowledge base only. The more detailed earlier text (Support Ticket module, dates, SonarQube work) is no longer on the page.", "question": "Is the statement accurate and within your NDA? Which employer was this for? Do you want any of the earlier detail restored?" },
     { "id": "A5", "fact": "\"Wider platform\" stack on the wedding project (Laravel 10, Vue 3, PrimeVue, Sanctum, Passport, Stripe, Twilio, Google/Apple sign-in, AWS S3, DomPDF, Docker), published as the team's codebase and \"not all of it was my work\"", "basis": "Earlier site only. The Ready Kit presented the same items as personal skills; that was not carried over.", "question": "Is the list accurate and safe to publish? Which of these did you personally use?" },
@@ -84,7 +87,6 @@
     { "id": "A10", "fact": "Skills present only in the old PDFs: API security, Agile/Scrum, caching strategies, database design, SQL queries, code quality, queue systems", "basis": "Not included in this draft.", "question": "Approve any you can support, and say where each was used." },
     { "id": "A11", "fact": "Public contact details (email, phone, LinkedIn, GitHub profile) and the website ankit-purohit.in", "basis": "Already public on the site. The GitHub profile URL was added by the Ready Kit.", "question": "Confirm they should appear on the PDF, that the GitHub profile is yours and should be linked, and that the domain serves this site over HTTPS." },
     { "id": "A12", "fact": "Headline \"Backend Engineer\"", "basis": "Employment titles are \"Laravel Developer\" / \"PHP / Laravel Developer\"; the old embedded PDF used \"Senior Laravel / Backend Developer\". The page lists \"Senior Backend Engineer · Laravel Engineer\" only as target roles.", "question": "Confirm the headline and the target-role wording." },
-    { "id": "A13", "fact": "Employer name spelling: \"IndiaNIC Infotech Ltd\"", "basis": "The Ready Kit page and PDF use this spelling; the previous site, chatbot knowledge base and both old PDFs wrote \"Indianic InfoTech Ltd\". No source states which is on your offer letter.", "question": "What is the exact legal name of the employer, as on your offer or relieving letter?" },
     { "id": "A14", "fact": "Availability: \"Serving notice period; expected to join from January 2027.\" (resignation submitted; expected last working day End of December 2026; joining January 2027, subject to formal release)", "basis": "Stated by Ankit in the update request of 2026-12-16. No document in the repository (for example a resignation acknowledgement or release letter) supports it.", "question": "Do you want your notice status public on the site and PDF? Update the wording, and the employment end date, only once the last working day and joining date are formally confirmed." }
   ],
   "excludedClaims": [
@@ -103,7 +105,7 @@
     { "id": "H3", "claim": "Stripe, Twilio, AWS S3, DomPDF, PrimeVue and Google / Apple sign-in presented as personal skills or \"hands-on technology exposure\"", "where": "Ready Kit page and PDF", "reason": "The earlier site labelled these as the whole team's codebase, \"not all by me\". Restored to that wording." },
     { "id": "H4", "claim": "Project \"End-to-end backend system, designed and tuned\" (professional)", "where": "Previous site, chatbot knowledge base, old PDFs; not in the Ready Kit page", "reason": "Not on the new page, and it has no employer or dates. Kept here rather than deleted; reinstate it if you want it." },
     { "id": "H5", "claim": "Footer text \"Built around verified experience and project-based evidence.\"", "where": "Ready Kit page", "reason": "Cannot be true while this resume is an unapproved draft. Replaced with a neutral sentence." },
-    { "id": "H6", "claim": "The Ready Kit resume PDF (Ankit_Purohit_Resume.pdf inside the kit)", "where": "Ready Kit package (Ankit_Purohit_Portfolio_Ready_Kit.zip); not copied into the repository", "reason": "The resume is DRAFT, so it was not published. It also contains H1 to H3, spells the employer \"IndiaNIC\", has no language tag and 10 control characters in its text layer." }
+    { "id": "H6", "claim": "The Ready Kit resume PDF (Ankit_Purohit_Resume.pdf inside the kit)", "where": "Ready Kit package (Ankit_Purohit_Portfolio_Ready_Kit.zip); not copied into the repository", "reason": "The resume is DRAFT, so it was not published. It also contains H1 to H3, spelled the employer \"IndiaNIC\" (historical, incorrect; the confirmed spelling is \"Indianic InfoTech Ltd\"), has no language tag and 10 control characters in its text layer." }
   ],
   "deferredSkills": {
     "note": "Listed on the previous site or in the old PDFs but not on the new page, so not in this draft. Re-add only after you confirm them.",
@@ -114,6 +116,6 @@
     { "topic": "Independent projects", "detail": "The embedded PDF listed three projects the site never showed (40M-record search, DataTables admin, Zapier automation). The standalone PDF listed only the support desk." },
     { "topic": "Metadata", "detail": "The standalone PDF has no title or author (\"(anonymous)\"). Neither old PDF declares a language." },
     { "topic": "Bullet glyph", "detail": "Both old PDFs write bullets as the DEL control code (octal 177), which some text extractors return as a control character." },
-    { "topic": "Ready Kit versus repository sources", "detail": "The kit adds a project (fashion marketplace), two tools (Socket.IO, BullMQ), a different employer spelling (IndiaNIC) and presents team-stack items as personal skills. None of this appears in any existing source; see held claims H1 to H3." }
+    { "topic": "Ready Kit versus repository sources", "detail": "The kit adds a project (fashion marketplace), two tools (Socket.IO, BullMQ), a different employer spelling (historical: \"IndiaNIC Infotech Ltd\", since corrected to the confirmed \"Indianic InfoTech Ltd\") and presents team-stack items as personal skills. None of this appears in any existing source; see held claims H1 to H3." }
   ]
 }

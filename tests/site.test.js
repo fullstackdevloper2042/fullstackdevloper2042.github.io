@@ -41,9 +41,9 @@ check('no embedded resume (Base64, data: PDF, blob URLs) in the page', () => {
 check('four employment entries (newest first) and three projects exist as static elements', () => {
   const roles = [...html.matchAll(/<article class="role"><div class="dates">([^<]*)<\/div><div><h3>([^<]*)<\/h3><p class="company">([^<]*)<\/p>/g)].map((m) => [decode(m[3]), decode(m[2]), decode(m[1])]);
   assert.deepStrictEqual(roles, [
-    ['IndiaNIC Infotech Ltd', 'Laravel Developer', 'Jan 2025 – Present'],
+    ['Indianic InfoTech Ltd', 'Laravel Developer', 'Jan 2025 – Present'],
     ['Silvergrey Technologies', 'Laravel Developer', 'Mar 2024 – Dec 2024'],
-    ['IndiaNIC Infotech Ltd', 'Laravel Developer', 'Aug 2021 – Mar 2024'],
+    ['Indianic InfoTech Ltd', 'Laravel Developer', 'Aug 2021 – Mar 2024'],
     ['Vkaps IT Solution', 'PHP / Laravel Developer', 'Aug 2019 – Aug 2021']]);
   assert.strictEqual((html.match(/<article class="project[ "]/g) || []).length, 3);
 });

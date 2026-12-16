@@ -40,6 +40,7 @@ export function renderMarkdown(d) {
   L.push('### Selected projects', '');
   d.projects.forEach((p) => { L.push(`**${p.name}** (${p.label})`, '', ...p.bullets.map((b) => '- ' + b), ''); });
   L.push('### Education', '', `${d.education.degree} | ${d.education.institution} | ${d.education.years}`, '');
+  if ((d.confirmedFacts || []).length) { L.push('## Confirmed facts', '', '| ID | Fact | Confirmed by | Date | Note |', '|---|---|---|---|---|'); d.confirmedFacts.forEach((c) => L.push(`| ${c.id} | ${c.fact} | ${c.confirmedBy} | ${c.confirmedOn} | ${c.note} |`)); L.push(''); }
   L.push('## Facts requiring approval', '', '| ID | Fact | Basis | Question for Ankit |', '|---|---|---|---|');
   d.approvalItems.forEach((a) => L.push(`| ${a.id} | ${a.fact} | ${a.basis} | ${a.question} |`));
   L.push('', '## Claims excluded from this draft', '', '| Claim | Where it appeared | Why excluded |', '|---|---|---|');
