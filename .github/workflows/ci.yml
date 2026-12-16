@@ -27,3 +27,7 @@ jobs:
         run: node tests/worker.test.mjs
       - name: Worker + Apps Script integration
         run: node tests/integration.test.mjs
+      - name: Site static content, semantics and SEO metadata
+        run: node tests/site.test.js
+      - name: Resume draft, PDF extraction and page parity
+        run: node tests/resume.test.mjs

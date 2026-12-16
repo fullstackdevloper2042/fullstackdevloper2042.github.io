@@ -1,0 +1,100 @@
+{
+  "status": "DRAFT",
+  "approvedBy": null,
+  "approvedOn": null,
+  "header": {
+    "name": "Ankit Purohit",
+    "headline": "Backend Engineer | PHP, Laravel, REST APIs",
+    "location": "Ahmedabad, India",
+    "email": "ankit.purohit2042@gmail.com",
+    "phone": "+91 95227 49437",
+    "linkedin": "linkedin.com/in/ankitpurohit2042",
+    "website": "ankit-purohit.in"
+  },
+  "summary": "Backend engineer with 6+ years of experience building production web applications, REST APIs, backend modules and admin systems with PHP and Laravel. Strong in MySQL, PostgreSQL, query optimisation, API integrations, authentication and authorisation, Redis caching and backend architecture. Hands-on with Node.js, Express.js and TypeScript in independent projects; exploring LLM applications, RAG and agentic AI. Works with cross-functional teams, debugs production issues and delivers maintainable backend features.",
+  "skills": [
+    { "group": "Core (professional)", "items": ["Laravel", "PHP", "REST APIs", "MySQL", "PostgreSQL", "Query optimisation", "Authentication & RBAC", "API integrations", "Backend architecture", "OOP · MVC"] },
+    { "group": "Hands-on", "items": ["Node.js", "Express.js", "TypeScript", "Redis", "Queues & background jobs", "Docker", "Zapier custom apps", "Nginx / Apache", "Git & GitHub", "Linux"], "note": "Node.js, Express.js and TypeScript: independent projects. Professional roles so far have been PHP and Laravel." },
+    { "group": "Frontend support", "items": ["JavaScript", "HTML5", "CSS3", "jQuery", "AJAX", "Bootstrap"] },
+    { "group": "Tools", "items": ["Postman", "Docker Compose", "Linux / Ubuntu", "Apache", "Nginx"] },
+    { "group": "Exploring (self-study, not professional experience)", "items": ["Python", "Generative AI", "LLMs", "RAG", "Agentic AI"] }
+  ],
+  "experience": [
+    { "company": "Indianic InfoTech Ltd", "title": "Laravel Developer", "dates": "Jan 2025 – Present", "bullets": [
+      "Develop backend systems and REST APIs for production web applications using Laravel and PHP.",
+      "Design backend architecture, reusable modules, database workflows and admin-panel features.",
+      "Integrate third-party APIs and services that connect application workflows.",
+      "Optimise backend APIs and database queries in relevant workflows.",
+      "Work with developers and stakeholders on requirements, implementation, debugging and delivery."
+    ] },
+    { "company": "Silvergrey Technologies", "title": "Laravel Developer", "dates": "Mar 2024 – Dec 2024", "bullets": [
+      "Built and maintained backend systems and REST APIs for business applications.",
+      "Developed admin features, core backend modules, database operations and API integrations.",
+      "Improved API performance and response handling through backend and query-level optimisation."
+    ] },
+    { "company": "Indianic InfoTech Ltd", "title": "Laravel Developer", "dates": "Aug 2021 – Mar 2024", "bullets": [
+      "Developed and maintained REST APIs, backend modules and database-driven features.",
+      "Built reusable Laravel modules and shared backend components for consistent delivery.",
+      "Worked on API integrations, database operations, debugging and production issue resolution."
+    ] },
+    { "company": "Vkaps IT Solution", "title": "PHP / Laravel Developer", "dates": "Aug 2019 – Aug 2021", "bullets": [
+      "Developed Laravel applications, REST APIs, database structures and backend business logic.",
+      "Worked with PHP, MVC, MySQL, JavaScript, jQuery, AJAX and API-based integrations."
+    ] }
+  ],
+  "projects": [
+    { "name": "Wedding planning & vendor marketplace", "label": "Professional, client under NDA", "bullets": [
+      "Built the Support Ticket module end to end: tickets for customers, vendors and guests, threaded messages, image uploads with preview, file downloads and the close-ticket flow.",
+      "Sent ticket and account emails through queued jobs and notifications, with admin-editable email templates.",
+      "Added FAQ, FAQ category, newsletter and banner modules to the admin panel, using a modular (nwidart) architecture.",
+      "Worked on subscription features: free trial, expiry email notifications and invoice view."
+    ] },
+    { "name": "Pharmaceutical commerce & inventory backend", "label": "Professional", "bullets": [
+      "Backend and admin system for a pharmaceutical platform, built alongside a team of about 10 developers.",
+      "Built the backend REST APIs behind the platform's product and inventory workflows.",
+      "Developed product and inventory modules plus the admin features used to run them day to day.",
+      "Connected the platform's modules and services through system-wide API integrations."
+    ] },
+    { "name": "End-to-end backend system, designed and tuned", "label": "Professional", "bullets": [
+      "Designed the backend architecture and core business logic.",
+      "Built the admin features and multiple REST APIs.",
+      "Optimised large-scale data processing and database operations."
+    ] },
+    { "name": "Support desk with real-time chat", "label": "Independent / learning project", "bullets": [
+      "A self-directed backend built on a modern Node.js and TypeScript stack. This is a learning project, not production employment work.",
+      "Role-based access and permission management.",
+      "PostgreSQL through Prisma, Redis, and a Docker-based setup."
+    ] }
+  ],
+  "education": { "degree": "Bachelor of Engineering (BE)", "institution": "Malwa Institute of Technology, Indore", "years": "2014 – 2018" },
+  "approvalItems": [
+    { "id": "A1", "fact": "\"6+ years\" of backend experience", "basis": "Kept as instructed. The listed dates (Aug 2019 to now) add up to about 7 years 4 months.", "question": "Keep \"6+ years\" or update to \"7+ years\"? Confirm there are no unlisted gaps." },
+    { "id": "A2", "fact": "Four employment entries: titles, employers, month-level dates (Indianic is two separate stints)", "basis": "Same on the site, in the chatbot knowledge base and in both existing PDFs.", "question": "Confirm exact titles and dates against offer / relieving letters." },
+    { "id": "A3", "fact": "Pharmaceutical project: team of about 10 developers", "basis": "Site and both PDFs; no other evidence.", "question": "Confirm the team size and that it may be stated." },
+    { "id": "A4", "fact": "Wedding marketplace: dates (Jan–Mar 2024, May–Jun 2025), \"client under NDA\", the listed modules and the SonarQube work", "basis": "Site only (the PDFs do not mention this project).", "question": "Confirm each item and that it is within NDA limits." },
+    { "id": "A5", "fact": "\"Wider platform stack\" on the wedding case study (Stripe, Twilio, Google & Apple sign-in, AWS S3, GitLab CI, ...)", "basis": "Site only; labelled as the team's stack, not all by Ankit.", "question": "Confirm the list is accurate and shareable." },
+    { "id": "A6", "fact": "Node.js, Express.js and TypeScript presented as independent-project experience only", "basis": "Every job entry is PHP / Laravel; the only Node.js project is the independent support desk.", "question": "Confirm there is no professional Node.js work to add. If there is, give the employer, dates and scope." },
+    { "id": "A7", "fact": "Hands-on items: Redis, queues and background jobs, Docker, Zapier custom apps, Nginx / Apache, Linux", "basis": "Site and PDF skill lists; no project evidence for some.", "question": "Confirm each is genuinely used and where." },
+    { "id": "A8", "fact": "Qualitative performance statements without numbers (Silvergrey bullet 3; tuned API response times)", "basis": "Original numeric claims (30–40%) were removed for lack of a documented baseline.", "question": "If a real before/after measurement exists, supply it with the method; otherwise leave unquantified." },
+    { "id": "A9", "fact": "Independent support-desk project has no repository or demo link", "basis": "None exists in this repository.", "question": "Provide a public link if one exists; none will be invented." },
+    { "id": "A10", "fact": "Skills present only in the old PDFs (not on the site): API security, Agile/Scrum, caching strategies, database design, SQL queries, code quality, queue systems", "basis": "Not included in this draft.", "question": "Approve any you can support, and say where each was used." },
+    { "id": "A11", "fact": "Public contact details (email, phone, LinkedIn) and website ankit-purohit.in", "basis": "Already public on the site.", "question": "Confirm they should appear on the PDF, and that the domain serves this site over HTTPS." },
+    { "id": "A12", "fact": "Headline \"Backend Engineer\"", "basis": "Employment titles are \"Laravel Developer\" / \"PHP / Laravel Developer\"; the old embedded PDF used \"Senior Laravel / Backend Developer\".", "question": "Confirm the headline. \"Senior\" is left out of the headline and used only as a target (\"open to senior backend roles\")." }
+  ],
+  "excludedClaims": [
+    { "claim": "Fast search system for 40M+ records (Laravel + Meilisearch)", "where": "Old embedded PDF only", "reason": "No evidence in the repository, site or chatbot knowledge base." },
+    { "claim": "Admin panel with reports and DataTables (independent project)", "where": "Old embedded PDF only", "reason": "Not on the site; no evidence." },
+    { "claim": "Business automation project (Zapier, webhooks)", "where": "Old embedded PDF only", "reason": "Not on the site. \"Zapier custom apps\" stays as a skill because the site states it." },
+    { "claim": "About 30–40% faster API responses", "where": "Site, chatbot knowledge base, both PDFs", "reason": "No documented baseline or method." },
+    { "claim": "About 140 commits of my own", "where": "Site and chatbot knowledge base", "reason": "No verifiable source." },
+    { "claim": "\"resume source records approximately 30–40% faster\"", "where": "Standalone PDF", "reason": "Internal drafting wording leaked into the resume." },
+    { "claim": "\"Treat this as an independent/learning project, not as production employment experience.\"", "where": "Standalone PDF", "reason": "Instruction text addressed to the reader; replaced with a plain label." },
+    { "claim": "Headline \"Senior Laravel / Backend Developer\"", "where": "Old embedded PDF title", "reason": "Self-assigned seniority that differs from employment titles." }
+  ],
+  "conflicts": [
+    { "topic": "Which resume the site served", "detail": "\"View Resume\" and \"Download PDF\" used a 1-page PDF embedded in index.html as Base64. The file Ankit_Purohit_Resume.pdf (2 pages) was not linked and had different content." },
+    { "topic": "Independent projects", "detail": "The embedded PDF listed three projects the site never showed (40M-record search, DataTables admin, Zapier automation). The standalone PDF listed only the support desk." },
+    { "topic": "Metadata", "detail": "The standalone PDF has no title or author (\"(anonymous)\"). Neither PDF declares a language." },
+    { "topic": "Bullet glyph", "detail": "Both PDFs write bullets as the DEL control code (octal 177), which some text extractors return as a control character." }
+  ]
+}

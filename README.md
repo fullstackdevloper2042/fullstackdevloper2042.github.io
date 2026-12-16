@@ -2,7 +2,9 @@
 
 Personal portfolio site for Ankit Purohit (backend software engineer), published with GitHub Pages under the custom domain in [CNAME](CNAME), plus an optional chatbot ("Ask Ankit AI").
 
-> **Status:** the site is a static page. The chatbot ships in **local-only mode** (`apiUrl` is empty in [chatbot/config.js](chatbot/config.js)): it answers from a built-in FAQ and sends nothing to any server. The Cloudflare Worker and Apps Script backend are implemented and tested locally; per [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) the Worker has **not** been deployed and no AI provider is enabled. Check your own accounts before assuming otherwise.
+> **Status:** the site is a static page, readable without JavaScript. The chatbot is **detached**: `index.html` does not load anything from `chatbot/`, so no chat widget appears and nothing is sent to any server. The chatbot code, the Cloudflare Worker and the Apps Script backend are implemented and tested locally, but not integrated; per [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) the Worker has **not** been deployed and no AI provider is enabled. Check your own accounts before assuming otherwise.
+>
+> The published resume is **pending approval**: see [docs/resume/RESUME_DRAFT.md](docs/resume/RESUME_DRAFT.md).
 
 ## Architecture
 
@@ -13,7 +15,7 @@ Browser (portfolio)
   -> private Google Sheet    (data model: backend/schema.json)
 ```
 
-- **Frontend:** a single static `index.html` (inline CSS/JS, no build step) plus the `chatbot/` widget in vanilla JS.
+- **Frontend:** a single static `index.html` (inline CSS and a little JS, no build step). Experience, skills, projects and case studies are plain HTML; JavaScript only adds the timeline, case-study routing, menu and resume dialog. The `chatbot/` widget (vanilla JS, FAQ engine) exists in the repository but is detached from the page.
 - **Gateway (Worker):** origin allow-list, JSON-only, 4 KB body limit, input validation, best-effort rate limits, adds the shared secret server-side.
 - **Backend (Apps Script):** authenticates the Worker, stores conversations in Google Sheets, retention job, optional AI providers (Gemini, OpenAI, Claude adapters are inert placeholders; AI is off by default).
 
@@ -21,8 +23,10 @@ Browser (portfolio)
 
 | Path | Contents |
 |---|---|
-| `index.html`, `ankit-profile.webp`, `Ankit_Purohit_Resume.pdf`, `CNAME` | The published site |
-| `chatbot/` | Widget (`chatbot.js`, `chatbot.css`), FAQ engine, knowledge base (`kb.json`), public config (`config.js`) |
+| `index.html`, `favicon.svg`, `robots.txt`, `sitemap.xml`, `ankit-profile.webp`, `Ankit_Purohit_Resume.pdf`, `CNAME` | The published site (`Ankit_Purohit_Resume.pdf` is the single resume URL, pending approval) |
+| `chatbot/` | Detached chatbot: widget (`chatbot.js`, `chatbot.css`), FAQ engine, knowledge base (`kb.json`), public config (`config.js`) |
+| `docs/resume/` | Canonical resume draft (`resume.draft.json`) and its review document (`RESUME_DRAFT.md`) |
+| `scripts/build-resume.mjs` | Builds the review document and the resume PDF from the draft JSON; refuses to publish until approved |
 | `backend/worker/` | Cloudflare Worker source, `wrangler.toml`, `.dev.vars.example` |
 | `backend/apps-script/` | Apps Script sources and manifest |
 | `backend/schema.json` | Sheets data model and retention periods |
@@ -53,18 +57,22 @@ node tests/faq.test.js            # FAQ engine and index.html checks
 node tests/backend.test.js        # Apps Script code on a mock of Sheets/Lock/Cache
 node tests/worker.test.mjs        # Worker gateway with a stubbed upstream
 node tests/integration.test.mjs   # Worker in front of the real Apps Script code (mocked Google services)
+node tests/site.test.js           # index.html static content, semantics, SEO metadata, JSON-LD
+node tests/resume.test.mjs        # resume draft, PDF text extraction, page/resume parity
 ```
 
-The tests use mocks only and make no network calls. Each exits non-zero on failure. They also run in GitHub Actions on every push and pull request.
+The tests use mocks and local files only and make no network calls. Each exits non-zero on failure. They also run in GitHub Actions on every push and pull request. `site.test.js` and `resume.test.mjs` are static checks: they read the HTML and PDF but do not run a browser.
 
 ## Chatbot configuration
+
+The chatbot is **detached** from the page, so the settings below currently have no effect on the live site. Re-attaching it means linking `chatbot/chatbot.css` and the three scripts (`config.js`, `faq-engine.js`, `chatbot.js`) from `index.html` again; that has not been done and is a separate decision. [docs/WORKER.md](docs/WORKER.md) and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) describe the integrated behaviour and assume that step.
 
 [chatbot/config.js](chatbot/config.js) is public and must never contain secrets.
 
 - `apiUrl`: Worker endpoint. **Empty = local-only mode** (default).
 - Timeouts and cooldown: `requestTimeoutMs`, `historyTimeoutMs`, `offlineCooldownMs`; `retentionDays` is shown in the privacy notice.
 
-Server mode is opt-in per visitor: nothing is sent or stored until they accept the privacy notice. See [docs/WORKER.md](docs/WORKER.md) section 3.
+Once attached, server mode is opt-in per visitor: nothing is sent or stored until they accept the privacy notice. See [docs/WORKER.md](docs/WORKER.md) section 3.
 
 ## Security notes
 
@@ -79,5 +87,6 @@ Server mode is opt-in per visitor: nothing is sent or stored until they accept t
 - [docs/BACKEND.md](docs/BACKEND.md): Apps Script setup and API contract
 - [docs/WORKER.md](docs/WORKER.md): Worker behaviour and browser integration
 - [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): Cloudflare deployment checklist, costs, rollback
+- [docs/resume/RESUME_DRAFT.md](docs/resume/RESUME_DRAFT.md): canonical resume draft, facts awaiting approval, excluded claims
 
 The site itself is published by GitHub Pages from the repository; this repository contains no Pages workflow, so confirm the source branch in the repository's Pages settings.

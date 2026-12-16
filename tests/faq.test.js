@@ -108,18 +108,18 @@ check('every "next" suggestion resolves to a real answer', () => {
 check('project anchors exist on the portfolio', () => {
   kb.entries.forEach(e => (Array.isArray(e.links) ? e.links : []).forEach(l => {
     const m = l.href.match(/^#case-(\w+)/);
-    if (m) assert.ok(html.indexOf('id:"' + m[1] + '"') !== -1, l.href);
+    if (m) assert.ok(html.indexOf('id="case-' + m[1] + '"') !== -1, l.href);
   }));
 });
 
 // Facts quoted in the KB must exist on the portfolio page.
 const facts = ['ankit.purohit2042@gmail.com', '+91 95227 49437', 'linkedin.com/in/ankitpurohit2042', 'Jan 2025 – Present', 'Mar 2024 – Dec 2024',
-  'Aug 2021 – Mar 2024', 'Aug 2019 – Aug 2021', 'Malwa Institute of Technology, Indore', '2014 – 2018', '6+ years', '30–40%', '~140', 'Jan–Mar 2024, May–Jun 2025',
+  'Aug 2021 – Mar 2024', 'Aug 2019 – Aug 2021', 'Malwa Institute of Technology, Indore', '2014 – 2018', '6+ years', 'Jan–Mar 2024, May–Jun 2025',
   'About 10 developers', 'Ahmedabad', 'Senior Backend, Laravel, Node.js and AI backend', 'Zapier custom apps', 'Resolved SonarQube'];
 facts.forEach(f => check('portfolio contains "' + f + '"', () => assert.ok(html.indexOf(f) !== -1)));
 check('KB quotes each fact it relies on', () => {
   const s = JSON.stringify(kb);
-  ['Jan 2025 – Present', 'Mar 2024 – Dec 2024', 'Aug 2021 – Mar 2024', 'Aug 2019 – Aug 2021', '2014 – 2018', '6+ years', '30–40%', '+91 95227 49437'].forEach(f => assert.ok(s.indexOf(f) !== -1, f));
+  ['Jan 2025 – Present', 'Mar 2024 – Dec 2024', 'Aug 2021 – Mar 2024', 'Aug 2019 – Aug 2021', '2014 – 2018', '6+ years', '+91 95227 49437'].forEach(f => assert.ok(s.indexOf(f) !== -1, f));
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');
