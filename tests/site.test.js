@@ -180,6 +180,16 @@ check('resume CTAs: all three (nav, hero, contact) are "Download Resume" direct 
   ['Download resume', 'View resume', 'Open resume'].forEach((t) => assert.ok(!staticText.includes(t), 'stale CTA text: ' + t));
   assert.ok(fs.existsSync(path.join(root, 'Ankit_Purohit_Resume.pdf')), 'the linked PDF must exist in the repository root');
 });
+check('navbar brand: 38x38 circular decorative avatar from the root asset, beside the "Ankit Purohit" text; old AP mark gone; favicon unchanged', () => {
+  const brand = html.match(/<a class="brand" href="#home" aria-label="Ankit Purohit home">([\s\S]*?)<\/a>/); assert.ok(brand, 'brand link with aria-label');
+  const img = brand[1].match(/<img class="brand-avatar" src="\/ankit-profile\.webp" alt="" width="38" height="38"[^>]*>/); assert.ok(img, 'decorative avatar image (alt="")');
+  assert.ok(/>\s*Ankit Purohit\s*$/.test(brand[1]), 'adjacent brand text kept'); assert.ok(!/brandmark/.test(html) && !/>AP</.test(brand[1]), 'AP mark removed');
+  const css = html.match(/\.brand-avatar\{([^}]*)\}/); assert.ok(css, 'avatar CSS');
+  ['width:38px', 'height:38px', 'border-radius:50%', 'object-fit:cover', 'object-position:center', 'border:1px solid var(--purple)'].forEach((r) => assert.ok(css[1].includes(r), 'css: ' + r));
+  const f = path.join(root, 'ankit-profile.webp'), b = fs.readFileSync(f);
+  assert.ok(b.slice(0, 4).toString() === 'RIFF' && b.slice(8, 12).toString() === 'WEBP', 'valid WebP'); assert.ok(b.length < 150000, 'avatar asset stays small');
+  assert.ok(/rel="icon"[^>]*href="\/?favicon\.svg"/.test(html), 'favicon link unchanged');
+});
 check('availability: serving notice, joining January 2027; employment dates unchanged; no exact last working day', () => {
   assert.ok(html.includes('<span class="status">● SERVING NOTICE · JAN 2027</span>'));
   assert.ok(!/AVAILABLE TO DISCUSS/.test(html));
