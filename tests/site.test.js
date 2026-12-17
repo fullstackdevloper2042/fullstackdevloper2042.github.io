@@ -38,14 +38,14 @@ check('no embedded resume (Base64, data: PDF, blob URLs) in the page', () => {
   assert.ok(!/[A-Za-z0-9+/]{300,}={0,2}/.test(html), 'long Base64-like string found');
   ['data:application/pdf', 'atob(', 'createObjectURL', 'RB64'].forEach((s) => assert.ok(!html.includes(s), s));
 });
-check('four employment entries (newest first) and three projects exist as static elements', () => {
+check('four employment entries (newest first) and four projects exist as static elements', () => {
   const roles = [...html.matchAll(/<article class="role"><div class="dates">([^<]*)<\/div><div><h3>([^<]*)<\/h3><p class="company">([^<]*)<\/p>/g)].map((m) => [decode(m[3]), decode(m[2]), decode(m[1])]);
   assert.deepStrictEqual(roles, [
     ['Indianic InfoTech Ltd', 'Laravel Developer', 'Jan 2025 – Present'],
     ['Silvergrey Technologies', 'Laravel Developer', 'Mar 2024 – Dec 2024'],
     ['Indianic InfoTech Ltd', 'Laravel Developer', 'Aug 2021 – Mar 2024'],
     ['Vkaps IT Solution', 'PHP / Laravel Developer', 'Aug 2019 – Aug 2021']]);
-  assert.strictEqual((html.match(/<article class="project[ "]/g) || []).length, 3);
+  assert.strictEqual((html.match(/<article class="project[ "]/g) || []).length, 4);
 });
 check('professional, confidential and independent project labels are preserved', () => {
   ['Professional · client confidential', 'Independent / learning project'].forEach((l) => assert.ok(staticText.includes(l), l));
@@ -191,6 +191,59 @@ check('navbar brand: 38x38 circular decorative avatar from the root asset, besid
   assert.ok(/rel="icon"[^>]*href="\/?favicon\.svg"/.test(html), 'favicon link unchanged');
 });
 
+// ---------- Mission 15: current role, capabilities, Project 04 case study ----------
+check('current role (Indianic InfoTech Ltd, Jan 2025 – Present): six concise responsibility bullets, no invented numbers or ownership', () => {
+  const r = html.match(/<article class="role"><div class="dates">Jan 2025 – Present<\/div>[\s\S]*?<\/article>/)[0], li = [...r.matchAll(/<li>([^<]*)<\/li>/g)].map((m) => decode(m[1]));
+  assert.strictEqual(li.length, 6); ['REST APIs', 'business logic', 'query optimisation', 'third-party', 'production', 'implementation and application delivery'].forEach((k) => assert.ok(li.some((x) => x.includes(k)), 'bullet topic: ' + k));
+  assert.ok(li.every((x) => !/\d/.test(x) && x.length < 130), 'no digits (metrics) and concise');
+  assert.ok(!/\b(led|owned|architected|spearheaded|managed a team|lakh|million|users|traffic)\b/i.test(li.join(' ')), 'no ownership or scale claims');
+});
+check('capabilities: eight cards, each tagged Professional and/or Project; caching and background jobs are Project-only; AI is not listed as a capability', () => {
+  const sec = html.match(/<div class="cap-grid">([\s\S]*?)<\/div>\n    <\/div>\n  <\/section>/)[1], cards = [...sec.matchAll(/<article class="cap"><h4>([^<]*)<\/h4>([\s\S]*?)<\/article>/g)];
+  assert.deepStrictEqual(cards.map((c) => c[1]), ['API engineering', 'Database engineering', 'Authentication and RBAC', 'Business workflow design', 'Integrations', 'Caching and background jobs', 'Production debugging', 'Testing and code quality']);
+  cards.forEach((c) => assert.ok(/>Professional<|>Project</.test(c[2]), c[1]));
+  const cj = cards.find((c) => c[1] === 'Caching and background jobs')[2]; assert.ok(!/>Professional</.test(cj) && /Not claimed as professional/.test(cj));
+  assert.ok(!/Generative AI|LLM|RAG|Agentic/.test(sec), 'self-study AI stays out of capabilities');
+  ['Production debugging', 'Integrations'].forEach((n) => assert.ok(!/>Project</.test(cards.find((c) => c[1] === n)[2]), n + ' is professional only'));
+});
+check('Project 04 card: independent learning project, never labelled professional; honest status; stack tags are project-style', () => {
+  const c = html.match(/<article class="project">\s*<div class="project-top"><span class="pill">Independent \/ learning project<\/span><span class="mono">CASE 04<\/span><\/div>[\s\S]*?<\/article>/);
+  assert.ok(c, 'card 04'); assert.ok(!/class="pill professional"/.test(c[0])); assert.ok(/no production deployment or customer traffic is claimed/i.test(c[0]) && /Work in progress/.test(c[0]) && /private source/.test(c[0]));
+  ['Node.js', 'Express.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'Socket.IO', 'Docker', 'pnpm'].forEach((k) => assert.ok(c[0].includes('<span class="tag proj">' + k + '</span>'), 'tag ' + k));
+  assert.ok(/href="#case-fashion"/.test(c[0]) && html.includes('id="case-fashion"'));
+  ['Case 01', 'Case 02', 'Case 03'].forEach((x, i) => assert.ok(html.includes('CASE 0' + (i + 1))));
+});
+check('case study: sanitised, evidence-limited, honest about scope; no private repo name, link, secrets or metrics', () => {
+  const cs = html.match(/<article class="case-study"[\s\S]*?<\/article>\n/)[0], text = norm(decode(cs.replace(/<[^>]+>/g, ' ')));
+  ['not Indianic InfoTech Ltd work', 'private and stays private', 'I do not claim to have independently designed or written every module', 'No production deployment, real customers or traffic are claimed', 'work in progress', 'demo data in places', 'not published'].forEach((k) => assert.ok(text.includes(k), 'missing statement: ' + k));
+  assert.ok(!/github\.com|fashion-ecommerce|\.env\b|secret|DATABASE_URL|localhost:\d|postgres:\/\//i.test(cs), 'no repo link, env or secret material');
+  assert.ok(!/(\d+\s?%|\d+x\b|req\/s|rps|latency|uptime|\d+k?\+? (users|customers|orders))/i.test(text), 'no performance or scale metrics');
+  assert.ok(/152 commits/.test(text) && /18 test files/.test(text) && /49 models and 20 enums/.test(text), 'evidence counts present');
+});
+check('architecture diagram: shows only repository-backed components; no cloud infrastructure or distributed services', () => {
+  const fig = html.match(/<figure class="arch"[\s\S]*?<\/figure>/)[0], text = norm(decode(fig.replace(/<[^>]+>/g, ' ')));
+  ['Admin portal', 'Vendor portal', 'Shop portal', 'Customer storefront', 'Express 5', 'JWT', 'RBAC', 'controllers → services → repositories', 'PostgreSQL 16 + Prisma 7', 'Redis', 'BullMQ queue + worker process', 'Socket.IO gateway', 'Docker Compose'].forEach((k) => assert.ok(text.includes(k), 'diagram node: ' + k));
+  assert.ok(!/\b(AWS|S3|EC2|Lambda|Kubernetes|k8s|Kafka|RabbitMQ|CloudFront|Nginx|CDN|microservice|load balancer|Terraform|Elasticsearch|Meilisearch)\b/i.test(text.replace(/There is no cloud infrastructure[^.]*\./, '')), 'invented infrastructure');
+  assert.ok(/<figcaption id="arch-cap">/.test(fig) && /aria-labelledby="arch-cap"/.test(fig)); assert.ok(!/<img /.test(fig), 'diagram is real text, not an image');
+});
+check('existing project cards state type, contribution and team context; NDA constraints kept', () => {
+  const cards = [...html.matchAll(/<article class="project[ "][\s\S]*?<\/article>/g)].map((m) => m[0]);
+  assert.strictEqual(cards.filter((c) => /class="pmeta"/.test(c)).length, 4);
+  const w = cards[0], p = cards[1], s = cards[2];
+  assert.ok(/Professional engagement; client confidential/.test(w) && /My contribution/.test(w) && /whole team's codebase/.test(w) && /no client identity or private code is published/.test(w));
+  assert.ok(/Cross-functional team of approximately 10 developers/.test(p) && /My contribution/.test(p) && /Professional project/.test(p));
+  assert.ok(/not employment work/.test(s) && /Private; not published/.test(s));
+  assert.ok(!/(Indianic|Silvergrey|Vkaps)/.test(cards.join('')), 'project cards do not name an employer');
+});
+check('AI stays self-study: only in the Currently exploring group, never in roles or capabilities', () => {
+  const roles = html.match(/<div class="timeline">[\s\S]*?<\/section>/)[0]; assert.ok(!/Generative AI|LLM|RAG|Agentic/.test(roles));
+  assert.strictEqual((html.match(/<h3>Currently exploring<\/h3>/g) || []).length, 1);
+});
+check('Mission 15 changes keep the resume download links, avatar and theme selector', () => {
+  assert.strictEqual((noScript.match(/href="\/Ankit_Purohit_Resume\.pdf" download/g) || []).length, 3); assert.ok(html.includes('class="brand-avatar"') && html.includes('aria-label="Color theme"'));
+  assert.ok(!/(₹|LPA|lakh|salary)/i.test(html), 'salary target must never appear');
+});
+
 // ---------- theme: Dark / Light / System ----------
 const vm = require('vm');
 const styleCss = (html.match(/<style>([\s\S]*?)<\/style>/) || [])[1] || '';
@@ -293,7 +346,7 @@ check('README states that the chatbot is detached and the page does not load it'
   assert.ok(!/case-study routing|timeline, case-study/.test(r), 'README still describes removed page features');
 });
 check('chatbot knowledge base no longer repeats removed claims', () => {
-  const kb = read('chatbot/kb.json'); ['~140', '140 commits', '30–40%', 'Meilisearch', '40M', 'Socket.IO', 'BullMQ', 'Fashion', 'verified experience', '#case-'].forEach((f) => assert.ok(!kb.includes(f), f));
+  const kb = read('chatbot/kb.json'); ['~140', '140 commits', '30–40%', 'Meilisearch', '40M', 'verified experience', 'fashion-ecommerce'].forEach((f) => assert.ok(!kb.includes(f), f));
 });
 check('the resume source is still a draft unless it carries real approval metadata', () => {
   const d = JSON.parse(read('docs/resume/resume.draft.json'));

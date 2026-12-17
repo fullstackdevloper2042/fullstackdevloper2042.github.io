@@ -14,9 +14,11 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const JSON_PATH = path.join(ROOT, 'docs/resume/resume.draft.json');
 export const MD_PATH = path.join(ROOT, 'docs/resume/RESUME_DRAFT.md');
+export const V2_JSON_PATH = path.join(ROOT, 'docs/resume/resume.v2.draft.json');
+export const V2_MD_PATH = path.join(ROOT, 'docs/resume/RESUME_V2_DRAFT.md');
 export const PUBLISHED_PDF = 'Ankit_Purohit_Resume.pdf';
 
-export const loadResume = () => JSON.parse(fs.readFileSync(JSON_PATH, 'utf8'));
+export const loadResume = (file = JSON_PATH) => JSON.parse(fs.readFileSync(file, 'utf8'));
 export const sha256File = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 // Publication gate for the public PDF. Either NONE (no PDF may exist) or EXTERNAL_PDF_APPROVED (the file must exist and match the recorded SHA-256).
 export function checkPublication(d, root = ROOT) {
@@ -33,7 +35,7 @@ export const isApproved = (d) => d.status === 'APPROVED' && !!d.approvedBy && !!
 // ---------- Markdown review document ----------
 export function renderMarkdown(d) {
   const h = d.header, L = [];
-  L.push('# Canonical resume: ' + (isApproved(d) ? 'APPROVED' : 'DRAFT, NOT APPROVED'), '');
+  L.push('# ' + (d.docTitle || 'Canonical resume') + ': ' + (isApproved(d) ? 'APPROVED' : 'DRAFT, NOT APPROVED'), '');
   L.push(isApproved(d)
     ? `Approved by ${d.approvedBy} on ${d.approvedOn}.`
     : '**Not approved for publication.** Generating a PDF does not approve it. Nothing here is published until Ankit has answered every item under "Facts requiring approval" and set `status`, `approvedBy` and `approvedOn` in `docs/resume/resume.draft.json`.');
@@ -62,7 +64,7 @@ export function renderMarkdown(d) {
   L.push('', '## Claims excluded from this draft', '', '| Claim | Where it appeared | Why excluded |', '|---|---|---|');
   d.excludedClaims.forEach((c) => L.push(`| ${c.claim} | ${c.where} | ${c.reason} |`));
   L.push('', '## Claims held out of the page and resume (not confirmed)', '', '| ID | Claim | Where it appeared | Why held |', '|---|---|---|---|');
-  (d.heldClaims || []).forEach((c) => L.push(`| ${c.id} | ${c.claim} | ${c.where} | ${c.reason} |`));
+  (d.heldClaims || []).forEach((c) => L.push(`| ${c.id} | ${c.claim} | ${c.where} | ${c.reason}${c.resolution ? ' **Resolved:** ' + c.resolution : ''} |`));
   if (d.deferredSkills) L.push('', '## Skills deferred (not on the new page)', '', d.deferredSkills.note, '', d.deferredSkills.items.join(', '));
   L.push('', '## Conflicts found between the resume sources', '');
   d.conflicts.forEach((c) => L.push(`- **${c.topic}:** ${c.detail}`));
@@ -145,8 +147,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (has('--check')) {
     if (!fs.existsSync(MD_PATH) || fs.readFileSync(MD_PATH, 'utf8') !== renderMarkdown(d)) fail('docs/resume/RESUME_DRAFT.md is out of date; run: node scripts/build-resume.mjs --md');
     console.log('RESUME_DRAFT.md is up to date.');
+    const d2 = loadResume(V2_JSON_PATH); if (!fs.existsSync(V2_MD_PATH) || fs.readFileSync(V2_MD_PATH, 'utf8') !== renderMarkdown(d2)) fail('docs/resume/RESUME_V2_DRAFT.md is out of date; run: node scripts/build-resume.mjs --md');
+    if (isApproved(d2)) fail('resume v2 must stay a draft until it is reviewed and its own approval and checksum are recorded'); console.log('RESUME_V2_DRAFT.md is up to date (v2 is a draft).');
     const g = checkPublication(d); if (!g.ok) fail('publication gate: ' + g.reason); console.log('Publication gate: ' + g.reason + '.');
-  } else if (has('--md')) { fs.writeFileSync(MD_PATH, renderMarkdown(d)); console.log('wrote ' + path.relative(ROOT, MD_PATH)); }
+  } else if (has('--md')) { fs.writeFileSync(MD_PATH, renderMarkdown(d)); fs.writeFileSync(V2_MD_PATH, renderMarkdown(loadResume(V2_JSON_PATH))); console.log('wrote ' + path.relative(ROOT, MD_PATH) + ' and ' + path.relative(ROOT, V2_MD_PATH)); }
   else if (has('--pdf')) {
     const out = a[a.indexOf('--pdf') + 1]; if (!out || out.startsWith('--')) fail('--pdf needs an output path');
     const isPublished = path.basename(out) === PUBLISHED_PDF;

@@ -58,7 +58,8 @@ const cases = [
   ['tell me a joke', 'offtopic'],
   ['what is the weather today', 'offtopic'],
   ['Does he know Nginx?', 'devops'],
-  ['Does he know WebSockets?', 'unknown'],
+  ['Does he know WebSockets?', 'p_fashion'],
+  ['Tell me about the fashion marketplace project', 'p_fashion'],
   ['Does he know machine learning?', 'ai'],
   ['Will he relocate?', 'unknown'],
   ['Was Vkaps his first company?', 'vkaps'],
@@ -96,6 +97,13 @@ check('all link hrefs use allowed schemes', () => {
   const ok = /^(https:\/\/|mailto:|tel:|#|Ankit_Purohit_Resume\.pdf$)/;
   const all = kb.contact.concat(...kb.entries.map(e => Array.isArray(e.links) ? e.links : []));
   all.forEach(l => assert.ok(ok.test(l.href), l.href));
+});
+check('KB fashion marketplace entry: independent, private, honest about scope, links to the on-page case study', () => {
+  const e = kb.entries.find(x => x.id === 'p_fashion'); assert.ok(e);
+  ['independent learning project', 'not employment work', 'private source', 'work in progress', 'no production deployment or customer traffic is claimed', 'does not claim to have written every module'].forEach(k => assert.ok(e.answer.includes(k), k));
+  assert.ok(!/AWS|Kubernetes|Meilisearch|\d+\s?%/.test(e.answer)); assert.deepStrictEqual(e.links, [{ label: 'Read the case study', href: '#case-fashion' }]);
+  assert.ok(html.includes('id="case-fashion"'));
+  const cur = kb.entries.find(x => x.id === 'current').answer; assert.ok(/query optimisation/.test(cur) && /production support/.test(cur) && !/BullMQ|Socket\.IO/.test(cur), 'project-only tools must not appear in the employment answer');
 });
 check('KB availability states the notice period, and the resume entry links the published PDF', () => {
   const by = Object.fromEntries(kb.entries.map(e => [e.id, e]));

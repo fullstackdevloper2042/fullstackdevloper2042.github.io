@@ -7,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import os from 'node:os';
 import { spawnSync } from 'node:child_process';
-import { loadResume, renderMarkdown, buildPdf, isApproved, checkPublication, sha256File, MD_PATH, PUBLISHED_PDF } from '../scripts/build-resume.mjs';
+import { loadResume, renderMarkdown, buildPdf, isApproved, checkPublication, sha256File, MD_PATH, V2_JSON_PATH, V2_MD_PATH, PUBLISHED_PDF } from '../scripts/build-resume.mjs';
 import { pdfText, pdfLines, normalize, controlChars, pdfInfo } from './pdf-text.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -18,6 +18,7 @@ const decode = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&g
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const pageText = normalize(decode(html.slice(html.indexOf('<body')).replace(/<script[\s\S]*?<\/script>/g, '').replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ')));
 const d = loadResume();
+const d2 = loadResume(V2_JSON_PATH); // v2 draft: the content the page now shows (not published as a PDF)
 const FORBIDDEN = ['Meilisearch', '40M', '30–40', '~140', 'commits of my own', 'resume source records', 'Senior Laravel', 'DataTables', 'Socket.IO', 'BullMQ', 'Fashion multi-vendor', 'verified experience'];
 const allStrings = (d) => [d.summary, ...d.skills.flatMap((g) => [g.group, ...g.items, g.note || '']), ...d.experience.flatMap((e) => [e.company, e.title, e.dates, ...e.bullets]), ...d.projects.flatMap((p) => [p.name, p.label, ...p.bullets]), d.education.degree, d.education.institution, d.education.years].filter(Boolean);
 
@@ -39,7 +40,11 @@ t('held claims and deferred skills are recorded, and none of the held items is o
   assert.ok(d.heldClaims.length >= 5);
   d.heldClaims.forEach((h) => { assert.ok(/^H\d+$/.test(h.id), h.id); ['claim', 'where', 'reason'].forEach((k) => assert.ok(h[k] && h[k].length > 10, h.id + '.' + k)); });
   ['Fashion multi-vendor', 'Socket.IO', 'BullMQ'].forEach((c) => assert.ok(d.heldClaims.some((h) => h.claim.includes(c)), 'not recorded as held: ' + c));
-  ['Fashion multi-vendor', 'Socket.IO', 'BullMQ'].forEach((c) => assert.ok(!html.includes(c), 'held claim is on the page: ' + c));
+  // H1 (marketplace) and H2 (Socket.IO, BullMQ) were resolved on 2026-12-17 after a read-only review of the private repository; H3 (team-stack items as personal skills) is still held.
+  ['H1', 'H2'].forEach((id) => assert.ok(/Reviewed|present in the private/.test(d.heldClaims.find((h) => h.id === id).resolution || ''), id + ' needs a recorded resolution'));
+  ['Fashion marketplace platform', 'Socket.IO', 'BullMQ'].forEach((c) => assert.ok(html.includes(c), 'resolved claim should now be on the page: ' + c));
+  ['fashion-ecommerce', 'Fashion multi-vendor'].forEach((c) => assert.ok(!html.includes(c), 'must not be on the page: ' + c));
+  const skillsHtml = html.slice(html.indexOf('id="skills"'), html.indexOf('id="capabilities"')); ['Stripe', 'Twilio', 'AWS S3', 'DomPDF', 'PrimeVue'].forEach((c) => assert.ok(!skillsHtml.includes(c), 'H3 item listed as a skill: ' + c));
   assert.ok(d.deferredSkills.items.length > 3);
   const resumeSkills = new Set(d.skills.flatMap((g) => g.items)); d.deferredSkills.items.forEach((x) => assert.ok(!resumeSkills.has(x), 'deferred skill is also in the resume: ' + x));
 });
@@ -82,8 +87,8 @@ t('PDF generation is deterministic', () => { assert.ok(buildPdf(d).equals(buildP
 t('PDF extraction is line-oriented: the name line comes first and is readable', () => { assert.strictEqual(pdfLines(pdf)[0], 'ANKIT PUROHIT'); });
 
 // ---------- page / resume parity ----------
-t('every resume bullet, role, date and project name is also on the page', () => {
-  const must = [...d.experience.flatMap((e) => [e.company, e.title, e.dates, ...e.bullets]), ...d.projects.flatMap((p) => [p.name, p.label, ...p.bullets]), d.education.degree, d.education.institution, d.education.years, d.header.email, d.header.phone, d.header.linkedin, d.header.github, d.header.location.split(',')[0]];
+t('every v2 resume bullet, role, date and project name is also on the page', () => {
+  const must = [...d2.experience.flatMap((e) => [e.company, e.title, e.dates, ...e.bullets]), ...d2.projects.flatMap((p) => [p.name, p.label, ...p.bullets]), d.education.degree, d.education.institution, d.education.years, d.header.email, d.header.phone, d.header.linkedin, d.header.github, d.header.location.split(',')[0]];
   const missing = must.filter((s) => !pageText.includes(normalize(s))); assert.deepStrictEqual(missing, [], 'resume facts not on the page: ' + missing.join(' | '));
 });
 t('availability section: present, on the page, in the review document and in the PDF, with no exact date', () => {
@@ -99,23 +104,43 @@ t('availability section: present, on the page, in the review document and in the
   assert.strictEqual(d.status, 'DRAFT'); assert.strictEqual(d.approvedBy, null);
 });
 t('the resume skills and the page skills are the same set (no skill on one side only)', () => {
-  const skillsHtml = html.slice(html.indexOf('id="skills"'), html.indexOf('id="projects"'));
+  const skillsHtml = html.slice(html.indexOf('id="skills"'), html.indexOf('id="capabilities"'));
   const pageSkills = [...skillsHtml.matchAll(/<span class="tag[^"]*">([^<]*)<\/span>/g)].map((m) => decode(m[1])).sort();
-  const resumeSkills = d.skills.flatMap((g) => g.items).sort();
+  const resumeSkills = d2.skills.flatMap((g) => g.items).sort();
   assert.deepStrictEqual(resumeSkills, pageSkills);
 });
 t('the page lists exactly the resume employment entries (same order, titles, dates)', () => {
   const jobs = [...html.matchAll(/<article class="role"><div class="dates">([^<]*)<\/div><div><h3>([^<]*)<\/h3><p class="company">([^<]*)<\/p>/g)].map((m) => [decode(m[3]), decode(m[1]), decode(m[2])]);
-  assert.deepStrictEqual(jobs, d.experience.map((e) => [e.company, e.dates, e.title]));
+  assert.deepStrictEqual(jobs, d2.experience.map((e) => [e.company, e.dates, e.title]));
 });
 t('the page lists exactly the resume projects with the same labels', () => {
   const projects = [...html.matchAll(/<span class="pill[^"]*">([^<]*)<\/span><span class="mono">CASE \d+<\/span><\/div>\s*<h3>([^<]*)<\/h3>/g)].map((m) => [decode(m[2]), decode(m[1])]);
-  assert.deepStrictEqual(projects, d.projects.map((p) => [p.name, p.label]));
+  assert.deepStrictEqual(projects, d2.projects.map((p) => [p.name, p.label]));
 });
 t('resume and page agree on the experience claim and the Node.js distinction', () => {
   assert.ok(d.summary.includes('6+ years') && pageText.includes('6+ years'));
   assert.ok(/Node\.js, Express\.js and TypeScript through engineering projects/.test(d.summary) && /not professional employment/.test(d.skills.find((g) => g.group === 'Node.js project work').note));
   assert.ok(/not represented as professional Node\.js employment/.test(pageText), 'the page must state the Node.js distinction too');
+});
+
+// ---------- resume v2 draft (separate from the published PDF) ----------
+t('v2 is a clearly marked draft: not approved, no approver, no PDF, generated review document is current', () => {
+  assert.strictEqual(d2.status, 'DRAFT'); assert.strictEqual(d2.approvedBy, null); assert.strictEqual(d2.approvedOn, null); assert.ok(!isApproved(d2));
+  assert.strictEqual(d2.docTitle, 'Resume v2 (DRAFT)'); assert.strictEqual(d2.publishedResume.status, 'NOT_PUBLISHED'); assert.ok(!d2.publishedResume.sha256);
+  assert.strictEqual(fs.readFileSync(V2_MD_PATH, 'utf8'), renderMarkdown(d2)); assert.ok(/^# Resume v2 \(DRAFT\): DRAFT, NOT APPROVED/.test(fs.readFileSync(V2_MD_PATH, 'utf8')));
+  assert.ok(!fs.readdirSync(path.join(root, 'docs/resume')).some((f) => /\.pdf$/i.test(f)), 'no v2 PDF may be committed');
+});
+t('v2 keeps the confirmed facts and adds only the new reviewed content', () => {
+  assert.deepStrictEqual(d2.experience.slice(1), d.experience.slice(1)); assert.strictEqual(d2.experience[0].company, 'Indianic InfoTech Ltd'); assert.strictEqual(d2.experience[0].title, 'Laravel Developer'); assert.strictEqual(d2.experience[0].dates, 'Jan 2025 – Present'); assert.strictEqual(d2.experience[0].bullets.length, 6);
+  assert.deepStrictEqual(d2.availability, d.availability); assert.deepStrictEqual(d2.header, d.header); assert.deepStrictEqual(d2.education, d.education);
+  assert.deepStrictEqual(d2.projects.slice(0, 3), d.projects); const fm = d2.projects[3]; assert.strictEqual(fm.name, 'Fashion marketplace platform'); assert.strictEqual(fm.label, 'Independent / learning project');
+  const blob = JSON.stringify([d2.experience, d2.projects, d2.skills]); ['Meilisearch', '40M', '30–40', 'Fashion multi-vendor', 'fashion-ecommerce', 'DataTables'].forEach((f) => assert.ok(!blob.includes(f), 'excluded claim in v2: ' + f));
+  const node = d2.skills.find((g) => g.group === 'Node.js project work'); assert.ok(node.items.includes('BullMQ') && node.items.includes('Socket.IO') && /not professional employment/.test(node.note));
+  assert.ok(!d2.experience.flatMap((e) => e.bullets).join(' ').match(/BullMQ|Socket\.IO/), 'project-only tools must not appear in employment bullets');
+  ['A15', 'A16'].forEach((id) => assert.ok(d2.approvalItems.some((a) => a.id === id), 'v2 needs approval item ' + id));
+});
+t('the published v1 approval record is untouched by v2', () => {
+  assert.strictEqual(d.publishedResume.sha256, '85a1d0236637b58a9273873eef3b5e24e5f63d8bbfca9750551e84ccba956122'); assert.strictEqual(d.publishedResume.approvedOn, '2026-12-16'); assert.strictEqual(d.status, 'DRAFT');
 });
 
 // ---------- the published PDF (externally approved file; the canonical draft stays DRAFT) ----------

@@ -1,0 +1,408 @@
+{
+  "status": "DRAFT",
+  "approvedBy": null,
+  "approvedOn": null,
+  "publishedResume": {
+    "status": "NOT_PUBLISHED",
+    "note": "This is the v2 draft. The published PDF is the externally approved v1 and is unchanged (see resume.draft.json, SHA-256 85a1d023...a956122). v2 must be reviewed, rendered, and given its own approval record and checksum before it replaces v1. No v2 PDF exists in the repository."
+  },
+  "header": {
+    "name": "Ankit Purohit",
+    "headline": "Backend Engineer | PHP, Laravel, REST APIs",
+    "location": "Ahmedabad, India",
+    "email": "ankit.purohit2042@gmail.com",
+    "phone": "+91 95227 49437",
+    "linkedin": "linkedin.com/in/ankitpurohit2042",
+    "github": "github.com/fullstackdevloper2042",
+    "website": "ankit-purohit.in"
+  },
+  "availability": {
+    "summary": "Serving notice period; expected to join from January 2027.",
+    "status": "Serving notice period",
+    "resignation": "Submitted",
+    "currentEmployer": "Indianic InfoTech Ltd",
+    "currentDesignation": "Laravel Developer",
+    "employmentDates": "Jan 2025 – Present",
+    "expectedLastWorkingDay": "End of December 2026",
+    "expectedJoining": "January 2027, subject to formal release",
+    "note": "Stated by Ankit on 2026-12-16. No exact last working day is recorded anywhere. Employment dates stay \"Jan 2025 – Present\" until the release is formalised."
+  },
+  "summary": "Backend engineer with 6+ years of professional experience building production web applications and backend features using PHP and Laravel. Experienced in REST API development, reusable modules, relational database workflows, authentication and authorization, admin functionality and third-party integrations. Hands-on with Node.js, Express.js and TypeScript through engineering projects; this project work is presented separately from professional employment.",
+  "skills": [
+    {
+      "group": "Professional backend",
+      "items": [
+        "PHP",
+        "Laravel",
+        "REST APIs",
+        "OOP · MVC",
+        "Authentication",
+        "RBAC",
+        "API integrations",
+        "Backend modules"
+      ]
+    },
+    {
+      "group": "Databases and data",
+      "items": [
+        "MySQL",
+        "PostgreSQL",
+        "Prisma ORM",
+        "Query optimisation",
+        "Schema workflows"
+      ]
+    },
+    {
+      "group": "Node.js project work",
+      "items": [
+        "Node.js",
+        "Express.js",
+        "TypeScript",
+        "Redis",
+        "BullMQ",
+        "Socket.IO"
+      ],
+      "note": "Independent engineering projects, not professional employment."
+    },
+    {
+      "group": "Web application stack",
+      "items": [
+        "JavaScript",
+        "Vue 3",
+        "HTML",
+        "CSS",
+        "jQuery",
+        "AJAX"
+      ]
+    },
+    {
+      "group": "Tooling and infrastructure",
+      "items": [
+        "Docker",
+        "Git",
+        "Linux"
+      ]
+    },
+    {
+      "group": "Currently exploring (self-study, not professional experience)",
+      "items": [
+        "Python",
+        "Generative AI",
+        "LLMs",
+        "RAG",
+        "Agentic AI"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "company": "Indianic InfoTech Ltd",
+      "title": "Laravel Developer",
+      "dates": "Jan 2025 – Present",
+      "bullets": [
+        "Build and maintain REST APIs and reusable backend modules for production web applications using PHP and Laravel.",
+        "Implement business logic and complex workflows across application modules.",
+        "Work on database operations and query optimisation for relational data.",
+        "Integrate third-party APIs and services into application workflows.",
+        "Debug and fix issues and support production systems alongside the team.",
+        "Collaborate with cross-functional teammates on implementation and application delivery."
+      ]
+    },
+    {
+      "company": "Silvergrey Technologies",
+      "title": "Laravel Developer",
+      "dates": "Mar 2024 – Dec 2024",
+      "bullets": [
+        "Built and maintained Laravel backend systems, REST APIs and business application modules.",
+        "Worked on admin features, database operations and API integrations.",
+        "Contributed to backend and query-level performance improvements."
+      ]
+    },
+    {
+      "company": "Indianic InfoTech Ltd",
+      "title": "Laravel Developer",
+      "dates": "Aug 2021 – Mar 2024",
+      "bullets": [
+        "Developed and maintained REST APIs, reusable Laravel modules and database-driven features.",
+        "Worked on API integrations, debugging, database operations and production issue resolution."
+      ]
+    },
+    {
+      "company": "Vkaps IT Solution",
+      "title": "PHP / Laravel Developer",
+      "dates": "Aug 2019 – Aug 2021",
+      "bullets": [
+        "Developed Laravel applications, REST APIs, database structures and backend business logic.",
+        "Worked with PHP, MVC, MySQL, JavaScript, jQuery and AJAX."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Wedding planning & vendor marketplace",
+      "label": "Professional · client confidential",
+      "bullets": [
+        "Worked on the Laravel backend of a multi-module platform."
+      ]
+    },
+    {
+      "name": "Pharmaceutical commerce & inventory backend",
+      "label": "Professional",
+      "bullets": [
+        "Backend and admin functionality for a pharmaceutical commerce and inventory platform, delivered as part of a cross-functional team of approximately 10 developers.",
+        "Contributed to backend API and application modules supporting product and inventory workflows."
+      ]
+    },
+    {
+      "name": "Support desk with real-time chat",
+      "label": "Independent / learning project",
+      "bullets": [
+        "A backend learning project focused on support-ticket workflows, real-time communication and role-aware access.",
+        "Built around Node.js, Express.js and TypeScript.",
+        "Uses PostgreSQL with Prisma and Redis in a Docker-based development stack."
+      ]
+    },
+    {
+      "name": "Fashion marketplace platform",
+      "label": "Independent / learning project",
+      "bullets": [
+        "A multi-role marketplace backend with vendor onboarding, product and price approval, inventory history and order workflows.",
+        "Express 5 and TypeScript API on PostgreSQL with Prisma; Redis caching and BullMQ background jobs; Socket.IO for support-ticket chat.",
+        "Role and permission model covering Super Admin, Admin, Vendor, Shop and Customer roles.",
+        "Work in progress; no production deployment or customer traffic is claimed."
+      ]
+    }
+  ],
+  "education": {
+    "degree": "Bachelor of Engineering (BE)",
+    "institution": "Malwa Institute of Technology, Indore",
+    "years": "2014 – 2018"
+  },
+  "confirmedFacts": [
+    {
+      "id": "C1",
+      "fact": "Legal employer name: \"Indianic InfoTech Ltd\"",
+      "confirmedBy": "Ankit Purohit",
+      "confirmedOn": "2026-12-16",
+      "note": "Replaces the Ready Kit spelling \"IndiaNIC Infotech Ltd\" (historical, incorrect). Formerly approval item A13."
+    }
+  ],
+  "approvalItems": [
+    {
+      "id": "A1",
+      "fact": "\"6+ years\" of backend experience",
+      "basis": "Kept as instructed. The listed stints total 87 months (7 years 3 months); the calendar span from Aug 2019 is 88 months.",
+      "question": "Keep \"6+ years\" or update to \"7+ years\"? Confirm there are no unlisted gaps."
+    },
+    {
+      "id": "A2",
+      "fact": "Four employment entries: titles, employers, month-level dates (Indianic InfoTech Ltd is two separate stints)",
+      "basis": "Same on the previous site, in the chatbot knowledge base and in both old PDFs. The same-month hand-offs (Aug 2021, Mar 2024) are not resolved by any source.",
+      "question": "Confirm exact job titles and month-level dates against offer / relieving letters. (The employer spelling is already confirmed; see confirmedFacts.)"
+    },
+    {
+      "id": "A3",
+      "fact": "Pharmaceutical project: cross-functional team of approximately 10 developers",
+      "basis": "Site and both old PDFs; no other evidence.",
+      "question": "Confirm the team size and that it may be stated."
+    },
+    {
+      "id": "A4",
+      "fact": "Wedding marketplace: \"Worked on the Laravel backend of a multi-module platform\", label \"Professional · client confidential\"",
+      "basis": "Site and chatbot knowledge base only. The more detailed earlier text (Support Ticket module, dates, SonarQube work) is no longer on the page.",
+      "question": "Is the statement accurate and within your NDA? Which employer was this for? Do you want any of the earlier detail restored?"
+    },
+    {
+      "id": "A5",
+      "fact": "\"Wider platform\" stack on the wedding project (Laravel 10, Vue 3, PrimeVue, Sanctum, Passport, Stripe, Twilio, Google/Apple sign-in, AWS S3, DomPDF, Docker), published as the team's codebase and \"not all of it was my work\"",
+      "basis": "Earlier site only. The Ready Kit presented the same items as personal skills; that was not carried over.",
+      "question": "Is the list accurate and safe to publish? Which of these did you personally use?"
+    },
+    {
+      "id": "A6",
+      "fact": "Node.js, Express.js and TypeScript presented as project-based experience, not professional employment",
+      "basis": "Every job entry is PHP / Laravel; the only Node.js project kept on the page is the independent support desk.",
+      "question": "Confirm there is no professional Node.js work to add. If there is, give the employer, dates and scope."
+    },
+    {
+      "id": "A7",
+      "fact": "Skills tied to tooling and projects: Redis, Docker, Git, Linux (hands-on), Prisma ORM, Schema workflows, Vue 3",
+      "basis": "Both old PDFs list Redis, Docker, Git and Linux; Prisma and Redis are in the support-desk stack; Vue 3 is in the wedding project stack. No source attributes any of them to a specific employer.",
+      "question": "Confirm each is genuinely used, and where."
+    },
+    {
+      "id": "A8",
+      "fact": "Qualitative performance statement without numbers: \"Contributed to backend and query-level performance improvements.\" (Silvergrey Technologies)",
+      "basis": "Wording family appears on the old site and in both old PDFs. The earlier numeric claims were excluded for lack of a baseline.",
+      "question": "If a real before/after measurement exists, supply it with the method; otherwise leave it unquantified."
+    },
+    {
+      "id": "A9",
+      "fact": "Independent support-desk project has no repository or demo link",
+      "basis": "None exists in this repository.",
+      "question": "Provide a public link if one exists; none will be invented."
+    },
+    {
+      "id": "A10",
+      "fact": "Skills present only in the old PDFs: API security, Agile/Scrum, caching strategies, database design, SQL queries, code quality, queue systems",
+      "basis": "Not included in this draft.",
+      "question": "Approve any you can support, and say where each was used."
+    },
+    {
+      "id": "A11",
+      "fact": "Public contact details (email, phone, LinkedIn, GitHub profile) and the website ankit-purohit.in",
+      "basis": "Already public on the site. The GitHub profile URL was added by the Ready Kit.",
+      "question": "Confirm they should appear on the PDF, that the GitHub profile is yours and should be linked, and that the domain serves this site over HTTPS."
+    },
+    {
+      "id": "A12",
+      "fact": "Headline \"Backend Engineer\"",
+      "basis": "Employment titles are \"Laravel Developer\" / \"PHP / Laravel Developer\"; the old embedded PDF used \"Senior Laravel / Backend Developer\". The page lists \"Senior Backend Engineer · Laravel Engineer\" only as target roles.",
+      "question": "Confirm the headline and the target-role wording."
+    },
+    {
+      "id": "A14",
+      "fact": "Availability: \"Serving notice period; expected to join from January 2027.\" (resignation submitted; expected last working day End of December 2026; joining January 2027, subject to formal release)",
+      "basis": "Stated by Ankit in the update request of 2026-12-16. No document in the repository (for example a resignation acknowledgement or release letter) supports it.",
+      "question": "Do you want your notice status public on the site and PDF? Update the wording, and the employment end date, only once the last working day and joining date are formally confirmed."
+    },
+    {
+      "id": "A15",
+      "fact": "Fashion marketplace platform as Project 04: independent learning project; stack, 49 models and 20 enums, 18 API test files, workflows, Socket.IO for support-ticket chat, BullMQ jobs; 152 commits under your account (25 Aug to 2 Nov 2026; about 55 Shop, 19 vendor, 10 support-ticket, 7 RBAC, 6 order, 5 test commits by subject)",
+      "basis": "Read-only review of a local clone (branch feature/pnpm-monorepo, one commit behind origin): README, package.json files, Prisma schema, API modules, RBAC config, queue and socket code, test files and git log. Test files were counted, not executed (they need a database). The repository also contains agent guidance files (AGENTS.md, opencode.*), so AI-assisted development is likely; commit authorship does not show who designed each module.",
+      "question": "Confirm the project is yours and that the scope statements are accurate (including that you do not claim every module). Decide whether to add a disclosure line about AI coding assistants. Is the Support desk project (Project 03) a separate project, or the support-ticket module of this marketplace?"
+    },
+    {
+      "id": "A16",
+      "fact": "Current-role bullets rewritten at Indianic InfoTech Ltd (six bullets: REST APIs and modules; business logic and complex workflows; database operations and query optimisation; third-party integrations; debugging and production support; collaboration and delivery)",
+      "basis": "Responsibilities stated by Ankit in the 2026-12-17 request. Wording is new; no metrics, counts, users, traffic or ownership claims were added.",
+      "question": "Confirm each bullet is accurate for the current role."
+    }
+  ],
+  "excludedClaims": [
+    {
+      "claim": "Fast search system for 40M+ records (Laravel + Meilisearch)",
+      "where": "Old embedded PDF only",
+      "reason": "No evidence in the repository, site or chatbot knowledge base."
+    },
+    {
+      "claim": "Admin panel with reports and DataTables (independent project)",
+      "where": "Old embedded PDF only",
+      "reason": "Not on the site; no evidence."
+    },
+    {
+      "claim": "Business automation project (Zapier, webhooks)",
+      "where": "Old embedded PDF only",
+      "reason": "Not on the site; no evidence."
+    },
+    {
+      "claim": "About 30–40% faster API responses",
+      "where": "Previous site, chatbot knowledge base, both old PDFs",
+      "reason": "No documented baseline or method."
+    },
+    {
+      "claim": "About 140 commits of my own",
+      "where": "Previous site and chatbot knowledge base",
+      "reason": "No verifiable source."
+    },
+    {
+      "claim": "\"resume source records approximately 30–40% faster\"",
+      "where": "Old standalone PDF",
+      "reason": "Internal drafting wording leaked into the resume."
+    },
+    {
+      "claim": "\"Treat this as an independent/learning project, not as production employment experience.\"",
+      "where": "Old standalone PDF",
+      "reason": "Instruction text addressed to the reader; replaced with a plain label."
+    },
+    {
+      "claim": "Headline \"Senior Laravel / Backend Developer\"",
+      "where": "Old embedded PDF title",
+      "reason": "Self-assigned seniority that differs from employment titles."
+    }
+  ],
+  "heldClaims": [
+    {
+      "id": "H1",
+      "claim": "Fashion multi-vendor marketplace project (pnpm workspace with API, admin and customer apps; Node.js, Express, TypeScript, Prisma, PostgreSQL, Redis, BullMQ; vendor onboarding, product approvals, role-based access, order workflows; private source)",
+      "where": "Ready Kit page (Case 03) and Ready Kit PDF",
+      "reason": "Not in the site, chatbot knowledge base, either old PDF or this draft, and not confirmed in the task. Held out of the page until you confirm it is your work and how it may be described.",
+      "resolution": "Reviewed 2026-12-17 against a local clone of the private repository (read-only). The page now presents it as an independent learning project with a sanitised case study, with scope limits stated; it is not in the published PDF. See resume.v2.draft.json (A15)."
+    },
+    {
+      "id": "H2",
+      "claim": "Socket.IO and BullMQ as skills",
+      "where": "Ready Kit page and PDF",
+      "reason": "No source in the repository. The support-desk sources say only \"real-time communication\", without naming a mechanism.",
+      "resolution": "Socket.IO (support-ticket chat) and BullMQ (queued email and support-ticket jobs) are present in the private project's code, and are listed as project work only. Not in the published PDF. See A15."
+    },
+    {
+      "id": "H3",
+      "claim": "Stripe, Twilio, AWS S3, DomPDF, PrimeVue and Google / Apple sign-in presented as personal skills or \"hands-on technology exposure\"",
+      "where": "Ready Kit page and PDF",
+      "reason": "The earlier site labelled these as the whole team's codebase, \"not all by me\". Restored to that wording."
+    },
+    {
+      "id": "H4",
+      "claim": "Project \"End-to-end backend system, designed and tuned\" (professional)",
+      "where": "Previous site, chatbot knowledge base, old PDFs; not in the Ready Kit page",
+      "reason": "Not on the new page, and it has no employer or dates. Kept here rather than deleted; reinstate it if you want it."
+    },
+    {
+      "id": "H5",
+      "claim": "Footer text \"Built around verified experience and project-based evidence.\"",
+      "where": "Ready Kit page",
+      "reason": "Cannot be true while this resume is an unapproved draft. Replaced with a neutral sentence."
+    },
+    {
+      "id": "H6",
+      "claim": "The Ready Kit resume PDF (Ankit_Purohit_Resume.pdf inside the kit)",
+      "where": "Ready Kit package (Ankit_Purohit_Portfolio_Ready_Kit.zip); not copied into the repository",
+      "reason": "The resume is DRAFT, so it was not published. It also contains H1 to H3, spelled the employer \"IndiaNIC\" (historical, incorrect; the confirmed spelling is \"Indianic InfoTech Ltd\"), has no language tag and 10 control characters in its text layer."
+    }
+  ],
+  "deferredSkills": {
+    "note": "Listed on the previous site or in the old PDFs but not on the new page, so not in this draft. Re-add only after you confirm them.",
+    "items": [
+      "Queues & background jobs",
+      "Zapier custom apps",
+      "Nginx / Apache",
+      "Postman",
+      "Docker Compose",
+      "Linux / Ubuntu",
+      "Bootstrap",
+      "HTML5",
+      "CSS3",
+      "Backend architecture",
+      "Git & GitHub"
+    ]
+  },
+  "conflicts": [
+    {
+      "topic": "Which resume the previous site served",
+      "detail": "\"View Resume\" and \"Download PDF\" used a 1-page PDF embedded in index.html as Base64. The file Ankit_Purohit_Resume.pdf (2 pages) was not linked and had different content. It has since been deleted."
+    },
+    {
+      "topic": "Independent projects",
+      "detail": "The embedded PDF listed three projects the site never showed (40M-record search, DataTables admin, Zapier automation). The standalone PDF listed only the support desk."
+    },
+    {
+      "topic": "Metadata",
+      "detail": "The standalone PDF has no title or author (\"(anonymous)\"). Neither old PDF declares a language."
+    },
+    {
+      "topic": "Bullet glyph",
+      "detail": "Both old PDFs write bullets as the DEL control code (octal 177), which some text extractors return as a control character."
+    },
+    {
+      "topic": "Ready Kit versus repository sources",
+      "detail": "The kit adds a project (fashion marketplace), two tools (Socket.IO, BullMQ), a different employer spelling (historical: \"IndiaNIC Infotech Ltd\", since corrected to the confirmed \"Indianic InfoTech Ltd\") and presents team-stack items as personal skills. None of this appears in any existing source; see held claims H1 to H3."
+    },
+    {
+      "topic": "Resume v2 versus published v1",
+      "detail": "The page and this v2 draft carry the upgraded current-role bullets and the marketplace project; the published PDF (v1) does not. Both are factually consistent, but v1 is intentionally older until v2 is approved."
+    }
+  ],
+  "docTitle": "Resume v2 (DRAFT)",
+  "basedOn": "docs/resume/resume.draft.json (published v1) plus the 2026-12-17 content upgrade"
+}
