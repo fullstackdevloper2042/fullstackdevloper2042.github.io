@@ -29,7 +29,7 @@ check('every content string from the fixture is readable in the static HTML (' +
 check('excluded and held claims are absent from the page', () => {
   fixture.forbidden.forEach((f) => assert.ok(!html.includes(f), 'still present: ' + f));
 });
-check('the page has no script that builds content (JavaScript is limited to the mobile menu)', () => {
+check('the page has no script that builds content (JavaScript is limited to the mobile menu and theme handling)', () => {
   assert.ok(!/innerHTML|insertAdjacentHTML|document\.write|createElement/.test(scripts), 'script writes markup');
   ['const jobs=', 'const proj=', 'jobs.map(', 'proj.map('].forEach((s) => assert.ok(!scripts.includes(s), s));
   assert.ok(/aria-expanded/.test(scripts) && /classList\.toggle\('open'/.test(scripts), 'menu script missing');
@@ -189,6 +189,90 @@ check('navbar brand: 38x38 circular decorative avatar from the root asset, besid
   const f = path.join(root, 'ankit-profile.webp'), b = fs.readFileSync(f);
   assert.ok(b.slice(0, 4).toString() === 'RIFF' && b.slice(8, 12).toString() === 'WEBP', 'valid WebP'); assert.ok(b.length < 150000, 'avatar asset stays small');
   assert.ok(/rel="icon"[^>]*href="\/?favicon\.svg"/.test(html), 'favicon link unchanged');
+});
+
+// ---------- theme: Dark / Light / System ----------
+const vm = require('vm');
+const styleCss = (html.match(/<style>([\s\S]*?)<\/style>/) || [])[1] || '';
+const inline = [...html.matchAll(/<script(?![^>]*(?:ld\+json|src=))[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+const prePaint = inline.find((s) => s.includes('portfolio-theme') && !s.includes('addEventListener'));
+const themeJs = inline.find((s) => s.includes('portfolio-theme') && s.includes('addEventListener'));
+const tokenBlock = (sel) => { const m = styleCss.match(new RegExp(sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\{([^}]*)\\}')); return m ? Object.fromEntries([...m[1].matchAll(/((?:--)?[a-z][\w-]*):([^;]+);?/g)].map((x) => [x[1], x[2].trim()])) : null; };
+const hexLum = (h) => { const n = parseInt(h.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+const ratio = (a, b) => { const [x, y] = [hexLum(a), hexLum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+check('theme selector: one radiogroup named "Color theme" with exactly Dark, Light and System; System is the default selection', () => {
+  const g = html.match(/<div class="theme-switch" role="radiogroup" aria-label="Color theme">([\s\S]*?)<\/div>/); assert.ok(g, 'radiogroup');
+  const opts = [...g[1].matchAll(/<button type="button" role="radio" aria-checked="(true|false)" tabindex="(-?\d)" data-theme-option="(\w+)"[^>]*>[\s\S]*?<span class="theme-label">(\w+)<\/span><\/button>/g)];
+  assert.deepStrictEqual(opts.map((o) => o[3]), ['dark', 'light', 'system']); assert.deepStrictEqual(opts.map((o) => o[4]), ['Dark', 'Light', 'System']);
+  assert.deepStrictEqual(opts.map((o) => o[1]), ['false', 'false', 'true'], 'only System is checked by default'); assert.deepStrictEqual(opts.map((o) => o[2]), ['-1', '-1', '0'], 'roving tabindex');
+  assert.ok(!/[\u{1F300}-\u{1FAFF}☀-➿]/u.test(g[1]), 'no emoji icons'); assert.strictEqual((g[1].match(/<svg /g) || []).length, 3, 'SVG icons');
+  const nav = html.slice(html.indexOf('id="navlinks"')); assert.ok(nav.indexOf('theme-switch') > 0 && nav.indexOf('theme-switch') < nav.indexOf('nav-cta'), 'selector sits inside the nav menu, before Download Resume');
+});
+check('theme: no inline event handlers; no network or external theme library', () => {
+  assert.ok(!/\son(click|change|keydown|load)=/i.test(noScript), 'inline handler'); assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon|import\(/.test(inline.join('\n')));
+  assert.strictEqual([...html.matchAll(/<script[^>]*src=/g)].length, 0, 'no external scripts'); assert.ok(prePaint && themeJs, 'pre-paint and theme scripts exist');
+  assert.ok(html.indexOf(prePaint) < html.indexOf('<style>'), 'pre-paint script runs before the stylesheet (no flash of wrong theme)');
+});
+check('theme CSS: Dark, Light and no-JS system fallback token sets exist, define the same tokens, and no colour is hard-coded outside them', () => {
+  const dark = tokenBlock(':root'), light = tokenBlock(':root[data-theme="light"]'); assert.ok(dark && light, 'token sets');
+  assert.deepStrictEqual(Object.keys(light).sort(), Object.keys(dark).filter((k) => k !== '--max').sort(), 'Light must define every Dark token');
+  const fb = styleCss.match(/@media\(prefers-color-scheme:light\)\{:root:not\(\[data-theme\]\)\{([^}]*)\}\}/); assert.ok(fb, 'no-JS system fallback'); assert.strictEqual(fb[1], styleCss.match(/:root\[data-theme="light"\]\{([^}]*)\}/)[1], 'fallback equals Light');
+  assert.strictEqual(dark['color-scheme'], 'dark'); assert.strictEqual(light['color-scheme'], 'light');
+  ['--bg', '--surface', '--text', '--muted', '--line', '--purple', '--purple2', '--cyan', '--green', '--nav-bg', '--grid-line', '--avatar-bg', '--btn-primary-bg', '--btn-primary-text', '--tag-bg', '--notice-bg', '--shadow-card', '--focus'].forEach((k) => assert.ok(dark[k] && light[k], 'token ' + k));
+  assert.strictEqual(dark['--bg'], '#0a0d18'); assert.strictEqual(dark['--purple'], '#a78bfa'); assert.strictEqual(dark['--text'], '#f4f6fb', 'Dark palette preserved');
+  const rest = styleCss.replace(/:root[^{]*\{[^}]*\}/g, '').replace(/@media\(prefers-color-scheme:light\)\{\}/g, '');
+  assert.deepStrictEqual([...new Set(rest.match(/#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)/g) || [])], ['#000'], 'only the mask alpha (#000) may be a literal colour');
+});
+check('theme contrast: text and accent colours meet WCAG AA in Light and Dark', () => {
+  const dark = tokenBlock(':root'), light = tokenBlock(':root[data-theme="light"]');
+  [['dark', dark], ['light', light]].forEach(([n, k]) => {
+    [['--text', '--bg', 7], ['--text', '--surface', 7], ['--muted', '--bg', 4.5], ['--muted', '--surface', 4.5], ['--muted', '--surface2', 4.5], ['--purple', '--bg', 4.5], ['--purple', '--surface', 4.5], ['--cyan', '--bg', 4.5], ['--cyan', '--surface', 4.5], ['--green', '--bg', 4.5], ['--green', '--surface', 4.5],
+      ['--btn-primary-text', '--btn-primary-bg', 4.5], ['--tag-text', '--tag-bg', 4.5], ['--tag-proj-text', '--tag-bg', 4.5], ['--focus', '--bg', 3], ['--list-text', '--surface', 4.5], ['--role-text', '--bg', 4.5]]
+      .forEach(([f, b, min]) => { const r = ratio(k[f], k[b]); assert.ok(r >= min, n + ' ' + f + ' on ' + b + ' = ' + r.toFixed(2) + ' (< ' + min + ')'); });
+    assert.ok(ratio(k['--tag-accent-text'], k['--surface']) >= 4.5, n + ' accent tag text'); assert.ok(ratio(k['--pill-pro'], k['--surface']) >= 4.5, n + ' pill text');
+  });
+});
+// Run the real inline scripts against a minimal DOM stub.
+const runTheme = ({ stored, throwing = false, light = false } = {}) => {
+  const attrs = {}, style = {}, listeners = {}, store = stored === undefined ? {} : { 'portfolio-theme': stored };
+  const mq = { matches: light, handlers: [], addEventListener(e, f) { if (e === 'change') this.handlers.push(f); } };
+  const mkOpt = (name) => { const a = { 'data-theme-option': name, 'aria-checked': 'false' }; return { a, tabIndex: -1, getAttribute: (k) => a[k], setAttribute: (k, v) => { a[k] = v; }, addEventListener(e, f) { (this.l = this.l || {})[e] = f; }, focus() { doc.activeElement = this; } }; };
+  const opts = ['dark', 'light', 'system'].map(mkOpt), group = { querySelectorAll: () => opts, addEventListener: (e, f) => { listeners[e] = f; } }, metaC = { c: '', setAttribute(k, v) { this.c = v; }, };
+  const doc = { activeElement: null, documentElement: { setAttribute: (k, v) => { attrs[k] = v; }, getAttribute: (k) => attrs[k] ?? null, style },
+    querySelector: (q) => (q === '.theme-switch' ? group : q.startsWith('meta') ? metaC : null) };
+  const ls = { getItem: (k) => { if (throwing) throw new Error('blocked'); return k in store ? store[k] : null; }, setItem: (k, v) => { if (throwing) throw new Error('blocked'); store[k] = v; } };
+  const win = { document: doc, localStorage: ls, matchMedia: () => mq }; win.window = win;
+  const ctx = vm.createContext({ ...win, document: doc, localStorage: ls, matchMedia: () => mq, window: win });
+  vm.runInContext(prePaint, ctx); const afterPre = { ...attrs, cs: style.colorScheme }; vm.runInContext(themeJs, ctx);
+  return { attrs, style, store, mq, opts, listeners, doc, metaC, afterPre, checked: () => opts.filter((o) => o.a['aria-checked'] === 'true').map((o) => o.a['data-theme-option']) };
+};
+check('theme behaviour: defaults to System (follows prefers-color-scheme) when nothing is saved; applied before first paint', () => {
+  let r = runTheme({ light: false }); assert.deepStrictEqual(r.afterPre, { 'data-theme-pref': 'system', 'data-theme': 'dark', cs: 'dark' }); assert.deepStrictEqual(r.checked(), ['system']);
+  r = runTheme({ light: true }); assert.deepStrictEqual(r.afterPre, { 'data-theme-pref': 'system', 'data-theme': 'light', cs: 'light' }); assert.strictEqual(r.metaC.c, '#f6f7fb'); assert.strictEqual(r.store['portfolio-theme'], undefined, 'default writes nothing');
+});
+check('theme behaviour: a saved preference is restored on load (explicit Dark/Light override the OS); invalid values are ignored', () => {
+  let r = runTheme({ stored: 'dark', light: true }); assert.strictEqual(r.attrs['data-theme'], 'dark'); assert.deepStrictEqual(r.checked(), ['dark']); assert.strictEqual(r.afterPre['data-theme'], 'dark');
+  r = runTheme({ stored: 'light', light: false }); assert.strictEqual(r.attrs['data-theme'], 'light'); assert.deepStrictEqual(r.checked(), ['light']);
+  r = runTheme({ stored: 'system', light: true }); assert.strictEqual(r.attrs['data-theme'], 'light'); assert.deepStrictEqual(r.checked(), ['system']);
+  r = runTheme({ stored: 'purple' }); assert.strictEqual(r.attrs['data-theme-pref'], 'system');
+});
+check('theme behaviour: choosing an option applies and saves it; arrow keys move and select; roving tabindex follows', () => {
+  const r = runTheme({ light: false }); r.opts[1].l.click(); assert.strictEqual(r.store['portfolio-theme'], 'light'); assert.strictEqual(r.attrs['data-theme'], 'light'); assert.deepStrictEqual(r.checked(), ['light']); assert.deepStrictEqual(r.opts.map((o) => o.tabIndex), [-1, 0, -1]);
+  r.doc.activeElement = r.opts[1]; r.listeners.keydown({ key: 'ArrowLeft', preventDefault() {} }); assert.strictEqual(r.attrs['data-theme-pref'], 'dark'); assert.strictEqual(r.store['portfolio-theme'], 'dark');
+  r.listeners.keydown({ key: 'ArrowLeft', preventDefault() {} }); assert.strictEqual(r.attrs['data-theme-pref'], 'system', 'wraps around'); r.opts[2].l.click(); assert.strictEqual(r.store['portfolio-theme'], 'system');
+});
+check('theme behaviour: System reacts to OS appearance changes immediately; explicit choices ignore them', () => {
+  const r = runTheme({ light: false }); assert.strictEqual(r.attrs['data-theme'], 'dark'); assert.strictEqual(r.mq.handlers.length, 1);
+  r.mq.matches = true; r.mq.handlers[0](); assert.strictEqual(r.attrs['data-theme'], 'light'); assert.strictEqual(r.style.colorScheme, 'light');
+  r.opts[0].l.click(); r.mq.matches = false; r.mq.handlers[0](); r.mq.matches = true; r.mq.handlers[0](); assert.strictEqual(r.attrs['data-theme'], 'dark', 'explicit Dark is not overridden by the OS');
+});
+check('theme behaviour: blocked or unavailable localStorage is handled (no throw, choice still applies)', () => {
+  const r = runTheme({ throwing: true, light: true }); assert.strictEqual(r.attrs['data-theme'], 'light'); r.opts[0].l.click(); assert.strictEqual(r.attrs['data-theme'], 'dark'); assert.deepStrictEqual(r.checked(), ['dark']);
+});
+check('theme change leaves the avatar, favicon and resume download links untouched', () => {
+  assert.ok(/<img class="brand-avatar" src="\/ankit-profile\.webp" alt="" width="38" height="38"/.test(html)); assert.ok(/rel="icon" href="favicon\.svg"/.test(html));
+  assert.strictEqual((noScript.match(/href="\/Ankit_Purohit_Resume\.pdf" download/g) || []).length, 3);
+  const avatar = styleCss.match(/\.brand-avatar\{([^}]*)\}/)[1]; ['width:38px', 'height:38px', 'border-radius:50%', 'object-fit:cover', 'border:1px solid var(--purple)', 'background:var(--avatar-bg)'].forEach((x) => assert.ok(avatar.includes(x), x));
 });
 check('availability: serving notice, joining January 2027; employment dates unchanged; no exact last working day', () => {
   assert.ok(html.includes('<span class="status">● SERVING NOTICE · JAN 2027</span>'));
