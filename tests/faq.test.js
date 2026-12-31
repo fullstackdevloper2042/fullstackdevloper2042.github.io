@@ -127,7 +127,7 @@ check('every in-page link in the KB points at an element that exists on the port
 });
 
 // Facts quoted in the KB must exist on the portfolio page.
-const facts = ['ankit.purohit2042@gmail.com', '+91 95227 49437', 'linkedin.com/in/ankitpurohit2042', 'Jan 2025 – Present', 'Mar 2024 – Dec 2024',
+const facts = ['ankit.purohit2042@gmail.com', '+91 86026 21409', 'linkedin.com/in/ankitpurohit2042', 'Jan 2025 – Present', 'Mar 2024 – Dec 2024',
   'Aug 2021 – Mar 2024', 'Aug 2019 – Aug 2021', 'Malwa Institute of Technology, Indore', '2014 – 2018', '6+ years', 'approximately 10 developers', 'Ahmedabad',
   'Indianic InfoTech Ltd', 'Silvergrey Technologies', 'Vkaps IT Solution', 'Backend Engineer and Laravel-focused opportunities', 'Senior Backend Engineer',
   'not represented as professional Node.js employment', 'client confidential', 'not all of it was my work',
@@ -135,7 +135,7 @@ const facts = ['ankit.purohit2042@gmail.com', '+91 95227 49437', 'linkedin.com/i
 facts.forEach(f => check('portfolio contains "' + f + '"', () => assert.ok(html.indexOf(f) !== -1)));
 check('KB quotes each fact it relies on', () => {
   const s = JSON.stringify(kb);
-  ['Jan 2025 – Present', 'Mar 2024 – Dec 2024', 'Aug 2021 – Mar 2024', 'Aug 2019 – Aug 2021', '2014 – 2018', '6+ years', '+91 95227 49437'].forEach(f => assert.ok(s.indexOf(f) !== -1, f));
+  ['Jan 2025 – Present', 'Mar 2024 – Dec 2024', 'Aug 2021 – Mar 2024', 'Aug 2019 – Aug 2021', '2014 – 2018', '6+ years', '+91 86026 21409'].forEach(f => assert.ok(s.indexOf(f) !== -1, f));
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');
