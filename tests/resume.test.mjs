@@ -140,7 +140,7 @@ t('v2 keeps the confirmed facts and adds only the new reviewed content', () => {
   ['A15', 'A16'].forEach((id) => assert.ok(d2.approvalItems.some((a) => a.id === id), 'v2 needs approval item ' + id));
 });
 t('the published v1 approval record is untouched by v2', () => {
-  assert.strictEqual(d.publishedResume.sha256, '85a1d0236637b58a9273873eef3b5e24e5f63d8bbfca9750551e84ccba956122'); assert.strictEqual(d.publishedResume.approvedOn, '2026-12-16'); assert.strictEqual(d.status, 'DRAFT');
+  assert.strictEqual(d.publishedResume.sha256, '4e498fedeb95c1edc6c55986cc55549f0bfbe79b1116a80de1a1bf903a8165d5'); assert.strictEqual(d.publishedResume.approvedOn, '2026-12-31'); assert.strictEqual(d.publishedResume.previousApproval.sha256, '85a1d0236637b58a9273873eef3b5e24e5f63d8bbfca9750551e84ccba956122'); assert.strictEqual(d.status, 'DRAFT');
 });
 
 // ---------- the published PDF (externally approved file; the canonical draft stays DRAFT) ----------
@@ -150,7 +150,7 @@ const pr = d.publishedResume;
 t('publication approval is recorded: exact file, source filename, SHA-256, approver and date', () => {
   assert.strictEqual(pr.status, 'EXTERNAL_PDF_APPROVED'); assert.strictEqual(pr.file, PUBLISHED_PDF);
   assert.strictEqual(pr.sourceFilename, 'Ankit_Purohit_Senior_Backend_Engineer_Resume.pdf');
-  assert.strictEqual(pr.approvedBy, 'Ankit Purohit'); assert.strictEqual(pr.approvedOn, '2026-12-16');
+  assert.strictEqual(pr.approvedBy, 'Ankit Purohit'); assert.strictEqual(pr.approvedOn, '2026-12-31'); assert.strictEqual(pr.previousApproval.approvedOn, '2026-12-16'); assert.ok(/phone number/.test(pr.revisionNote));
   assert.ok(/^[0-9a-f]{64}$/.test(pr.sha256)); assert.ok(/NOT approval of the canonical draft/.test(pr.scope));
 });
 t('the published PDF exists, matches the approved SHA-256, and is a one-page PDF', () => {

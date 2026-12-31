@@ -4,7 +4,7 @@
   "approvedOn": null,
   "publishedResume": {
     "status": "NOT_PUBLISHED",
-    "note": "This is the v2 draft. The published PDF is the externally approved v1 and is unchanged (see resume.draft.json, SHA-256 85a1d023...a956122). v2 must be reviewed, rendered, and given its own approval record and checksum before it replaces v1. No v2 PDF exists in the repository."
+    "note": "This is the v2 draft. The published PDF is the externally approved v1 and is unchanged (see resume.draft.json, SHA-256 4e498fed...a8165d5). v2 must be reviewed, rendered, and given its own approval record and checksum before it replaces v1. No v2 PDF exists in the repository."
   },
   "header": {
     "name": "Ankit Purohit",

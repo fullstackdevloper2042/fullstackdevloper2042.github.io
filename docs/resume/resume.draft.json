@@ -3,14 +3,21 @@
   "approvedBy": null,
   "approvedOn": null,
   "publishedResume": {
-    "status": "EXTERNAL_PDF_APPROVED",
-    "file": "Ankit_Purohit_Resume.pdf",
-    "sourceFilename": "Ankit_Purohit_Senior_Backend_Engineer_Resume.pdf",
-    "sha256": "85a1d0236637b58a9273873eef3b5e24e5f63d8bbfca9750551e84ccba956122",
-    "approvedBy": "Ankit Purohit",
-    "approvedOn": "2026-12-16",
-    "scope": "Ankit Purohit approved publication of this exact one-page PDF (made externally in LibreOffice, not by build-resume.mjs). This is NOT approval of the canonical draft: status stays DRAFT, approvedBy and approvedOn above stay null, and approval items A1 to A12 and A14 remain unresolved. The PDF omits the Silvergrey performance-improvement line (A8) and the Python/GenAI skills row; none of the held or excluded claims (H1 to H6, fashion marketplace, Socket.IO, BullMQ, metrics) may be added.",
-    "note": "The published PDF is the externally approved file above. It must match the recorded SHA-256; `node scripts/build-resume.mjs --check` and tests/resume.test.mjs reject a missing or modified file. To change it, re-review and record a new checksum and approval."
+      "status": "EXTERNAL_PDF_APPROVED",
+      "file": "Ankit_Purohit_Resume.pdf",
+      "sourceFilename": "Ankit_Purohit_Senior_Backend_Engineer_Resume.pdf",
+      "sha256": "4e498fedeb95c1edc6c55986cc55549f0bfbe79b1116a80de1a1bf903a8165d5",
+      "approvedBy": "Ankit Purohit",
+      "approvedOn": "2026-12-31",
+      "scope": "Ankit Purohit approved publication of this exact one-page PDF (made externally in LibreOffice, not by build-resume.mjs). This is NOT approval of the canonical draft: status stays DRAFT, approvedBy and approvedOn above stay null, and approval items A1 to A12 and A14 remain unresolved. The PDF omits the Silvergrey performance-improvement line (A8) and the Python/GenAI skills row; none of the held or excluded claims (H1 to H6, fashion marketplace, Socket.IO, BullMQ, metrics) may be added.",
+      "note": "The published PDF is the externally approved file above. It must match the recorded SHA-256; `node scripts/build-resume.mjs --check` and tests/resume.test.mjs reject a missing or modified file. To change it, re-review and record a new checksum and approval.",
+      "previousApproval": {
+          "sha256": "85a1d0236637b58a9273873eef3b5e24e5f63d8bbfca9750551e84ccba956122",
+          "approvedBy": "Ankit Purohit",
+          "approvedOn": "2026-12-16",
+          "note": "The first approved file. Superseded only by the phone-number change below."
+      },
+      "revisionNote": "2026-12-31: at Ankit's request the phone number in the approved file was changed to +91 86026 21409. Nothing else in the PDF changed (same layout, text and links); the digit 8 was added to the embedded Carlito Regular subset from Carlito Regular (OFL). The Content Credentials (C2PA) manifest from the earlier export was removed because it no longer matched the file."
   },
 
   "header": {
